@@ -9,6 +9,8 @@ registrados.
 
 INSTALADOR (Install_Phils_tools.exe)
 ------------------------------------
+3.2  (30 de noviembre de 2026)
+  * Incluye Verificaciones personalizadas (cms) de Phil 1.9.
 3.1  (30 de noviembre de 2026)
   * Ya no incluye Style Guide; se ofrecerá de nuevo por separado. Una copia ya
     instalada sigue en Paratext.
@@ -283,8 +285,17 @@ Títulos de libros numerados  [1.1]
     * Primera versión: encuentra los libros numerados (1 Samuel, 2 Reyes...)
       cuyos títulos siguen otro estilo, y cambia las líneas que usted marque.
 
-Verificaciones personalizadas (cms) de Phil  [1.8]
+Verificaciones personalizadas (cms) de Phil  [1.9]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.9  (30 de noviembre de 2026)
+    * Todos los informes ejecuta ahora cada verificación con la configuración
+      guardada para ella en el proyecto (la que se eligió la última vez que se
+      ejecutó sola). Antes, cada verificación usaba su configuración
+      predeterminada, y su sección podía listar problemas que la verificación
+      sola no listaba.
+    * En los informes de las verificaciones que ejecuta Todos los informes, el
+      número de problemas encontrados se resalta en amarillo cuando hay al
+      menos uno.
   1.8  (17 de noviembre de 2026)
     * Informe de Mayúscula al Inicio de Versículo tiene tres opciones nuevas:
       se pueden omitir los nombres con mayúscula de un archivo de diccionario

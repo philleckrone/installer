@@ -9,6 +9,8 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.2  (30 novembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.9.
 3.1  (30 novembre 2026)
   * Style Guide n'est plus inclus ; il sera de nouveau proposé séparément. Une
     copie déjà installée reste dans Paratext.
@@ -292,8 +294,17 @@ Titres des livres numérotés  [1.1]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.8]
+Vérifications personnalisées (cms) de Phil  [1.9]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.9  (30 novembre 2026)
+    * Tous les rapports lance désormais chaque vérification avec les réglages
+      enregistrés pour elle dans le projet (ceux choisis lors de sa dernière
+      exécution seule). Avant, chaque vérification utilisait ses réglages par
+      défaut, et sa section pouvait lister des problèmes que la vérification
+      seule ne listait pas.
+    * Dans les rapports des vérifications lancées par Tous les rapports, le
+      nombre de problèmes trouvés est surligné en jaune quand il y en a au
+      moins un.
   1.8  (17 novembre 2026)
     * Rapport des majuscules en début de verset a trois nouvelles options :
       les noms avec majuscule d'un fichier dictionnaire de noms (.dic) peuvent
