@@ -1,0 +1,12 @@
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\Install_Style_Guides.exe
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\Install_Style_Guides.pdb
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\mscorlib.dll
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\es\mscorlib.resources.dll
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\normidna.nlp
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\normnfc.nlp
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\normnfd.nlp
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\normnfkc.nlp
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\bin\StyleGuide\normnfkd.nlp
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\obj\StyleGuide\PhilsToolsInstaller.csprojResolveAssemblyReference.cache
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\obj\StyleGuide\Install_Style_Guides.exe
+C:\ClaudeCode Projects\Installer\PhilsToolsInstaller\obj\StyleGuide\Install_Style_Guides.pdb

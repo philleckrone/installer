@@ -31,6 +31,15 @@
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
+  <!-- /p:Product=StyleGuide builds Install_Style_Guides.exe (Style_Guide\tools\make_installer.py):
+       the same program with only Style Guide in its bundle and its own names and version. -->
+  <PropertyGroup Condition=" '$(Product)' == 'StyleGuide' ">
+    <AssemblyName>Install_Style_Guides</AssemblyName>
+    <DefineConstants>$(DefineConstants);STYLEGUIDE</DefineConstants>
+    <OutputPath>bin\StyleGuide\</OutputPath>
+    <IntermediateOutputPath>obj\StyleGuide\</IntermediateOutputPath>
+    <ApplicationManifest>app.styleguide.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -55,10 +64,15 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Written by tools\phils_installer\make_bundle.py: every plugin package and CMS tool. -->
-    <EmbeddedResource Include="Bundle\bundle.zip">
+    <EmbeddedResource Include="Bundle\bundle.zip" Condition=" '$(Product)' != 'StyleGuide' ">
+      <LogicalName>bundle.zip</LogicalName>
+    </EmbeddedResource>
+    <!-- Written by Style_Guide\tools\make_installer.py: only the Style Guide plugin. -->
+    <EmbeddedResource Include="Bundle\styleguide.zip" Condition=" '$(Product)' == 'StyleGuide' ">
       <LogicalName>bundle.zip</LogicalName>
     </EmbeddedResource>
     <None Include="app.manifest" />
+    <None Include="app.styleguide.manifest" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

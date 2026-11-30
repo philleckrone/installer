@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace PhilsTools
@@ -6,17 +6,35 @@ namespace PhilsTools
     /// <summary>The installer's texts in English, Spanish and French (index 0, 1, 2).</summary>
     public static class Strings
     {
-        public const string ToolVersion = "2.6";
+#if !STYLEGUIDE
+        public const string ToolVersion = "3.1";
+#else
+        // Install_Style_Guides.exe (built with /p:Product=StyleGuide): its own version.
+        public const string StyleGuideToolVersion = "1.0";
+        public const string ToolVersion = StyleGuideToolVersion;
+#endif
         public static int Lang;
 
         static readonly Dictionary<string, string[]> texts = new Dictionary<string, string[]>
         {
+#if !STYLEGUIDE
             { "Caption", new[] { "Install Phil's Paratext tools", "Instalar las herramientas de Paratext de Phil", "Installer les outils Paratext de Phil" } },
             { "Title", new[] { "Phil's tools for Paratext", "Herramientas de Phil para Paratext", "Outils de Phil pour Paratext" } },
+#else
+            { "Caption", new[] { "Install Style Guide", "Instalar Style Guide", "Installer Style Guide" } },
+            { "Title", new[] { "Style Guide for Paratext", "Style Guide para Paratext", "Style Guide pour Paratext" } },
+#endif
+#if !STYLEGUIDE
             { "Intro", new[] {
                 "Tick the tools you want, then click Install. Tools already installed can be updated or removed the same way.",
                 "Marque las herramientas que desea y haga clic en Instalar. Las herramientas ya instaladas se pueden actualizar o quitar de la misma manera.",
                 "Cochez les outils voulus, puis cliquez sur Installer. Les outils d\u00e9j\u00e0 install\u00e9s peuvent \u00eatre mis \u00e0 jour ou supprim\u00e9s de la m\u00eame fa\u00e7on." } },
+#else
+            { "Intro", new[] {
+                "Tick Style Guide, then click Install. Once installed, it can be updated or removed the same way.",
+                "Marque Style Guide y haga clic en Instalar. Una vez instalado, se puede actualizar o quitar de la misma manera.",
+                "Cochez Style Guide, puis cliquez sur Installer. Une fois install\u00e9, il peut \u00eatre mis \u00e0 jour ou supprim\u00e9 de la m\u00eame fa\u00e7on." } },
+#endif
             { "CmsNote", new[] {
                 "The CMS checks are now installed as Phils Custom (cms) Checks.",
                 "Las verificaciones CMS ahora se instalan como Verificaciones personalizadas (cms) de Phil.",

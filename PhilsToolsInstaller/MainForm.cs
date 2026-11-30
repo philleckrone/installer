@@ -131,6 +131,9 @@ namespace PhilsTools
             lblNote.Margin = new Padding(3, 6, 3, 2);
             lblNote.Font = new Font(Font, FontStyle.Bold);
             lblNote.Name = "lblNote";
+#if STYLEGUIDE
+            lblNote.Visible = false;   // Install_Style_Guides.exe has nothing to do with the CMS checks
+#endif
             lblIntro.AutoSize = true;
             lblIntro.Dock = DockStyle.Fill;
             lblIntro.Margin = new Padding(3, 4, 3, 6);
