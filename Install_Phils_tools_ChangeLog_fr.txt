@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 30 novembre 2026
+ Généré le 1 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,43 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.12  (1 décembre 2026)
+  * Contient Préparation à la publication 1.8 et Préparation à la publication
+    (plusieurs projets) 1.4 (les livres et chapitres d'une priorité choisie
+    s'appliquent à chaque projet).
+3.11  (1 décembre 2026)
+  * Nouveaux boutons « Cocher les mises à jour » et « Cocher les nouveaux » :
+    ils cochent les outils qui ont une mise à jour, ou ceux qui ne sont pas
+    encore installés.
+  * Contient Préparation à la publication 1.7 et Préparation à la publication
+    (plusieurs projets) 1.3 (les priorités de Paratext comme livres à
+    publier).
+3.10  (1 décembre 2026)
+  * Contient Préparation à la publication 1.6 (« Ouvrir dans Paratext »
+    fonctionne pour les inventaires).
+3.9  (1 décembre 2026)
+  * Contient Préparation à la publication 1.5 (la nouvelle étape « Outils de
+    Phil », « Ouvrir dans Paratext ») et Préparation à la publication
+    (plusieurs projets) 1.2.
+  * La description de l'outil sélectionné montre maintenant environ sept
+    lignes, et la barre au-dessus peut être déplacée pour en voir plus.
+3.8  (1 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.10 (Rapport de la
+    table des matières vérifie tous les livres).
+3.7  (1 décembre 2026)
+  * Contient Préparation à la publication 1.3 et Préparation à la publication
+    (plusieurs projets) 1.1 (les livres à publier).
+3.6  (30 novembre 2026)
+  * Nouveau module : Préparation à la publication (plusieurs projets).
+    Contient Préparation à la publication 1.2.
+3.5  (30 novembre 2026)
+  * Un clic sur la case d'un module sélectionne maintenant aussi cette ligne,
+    comme un clic sur son nom (avant, la surbrillance restait sur la ligne
+    sélectionnée auparavant).
+3.4  (30 novembre 2026)
+  * Contient Préparation à la publication 1.1.
+3.3  (30 novembre 2026)
+  * Nouveau module : Préparation à la publication.
 3.2  (30 novembre 2026)
   * Contient Vérifications personnalisées (cms) de Phil 1.9.
 3.1  (30 novembre 2026)
@@ -229,6 +266,91 @@ Modification de notes en lot (expérimental)  [1.6]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
+Préparation à la publication  [1.8]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.8  (1 décembre 2026)
+    * L'étape 1 nomme les livres et chapitres que les priorités choisies
+      comprennent et que le projet n'a pas (« Choisi pour la publication mais
+      absent de ce projet : GEN 51-55 ; TOB »).
+  1.7  (1 décembre 2026)
+    * La fenêtre « Livres : ... » propose aussi les priorités de Paratext du
+      projet (par exemple « Évangiles » ou « GEN 1-11 »). La priorité est
+      retenue, donc ses changements dans Paratext sont suivis ; si elle ne
+      nomme que certains chapitres, seuls ceux-ci sont comptés (les
+      vérifications de base et les titres comptent le livre entier).
+  1.6  (1 décembre 2026)
+    * « Ouvrir dans Paratext » sur une ligne des inventaires (caractères ou
+      ponctuation) disait « BookNum must be greater than zero » et n'ouvrait
+      rien ; il ouvre maintenant l'inventaire.
+  1.5  (1 décembre 2026)
+    * Nouveau bouton « Ouvrir dans Paratext » : il ouvre l'outil de Paratext
+      qui traite la ligne sélectionnée, déjà filtré, pour le livre de
+      l'endroit sélectionné : la liste de mots (orthographe incorrecte ou non
+      décidée), les termes bibliques (traductions manquantes), les passages
+      parallèles (non vérifiés ou texte changé), une vérification de base avec
+      sa liste de résultats, ou l'inventaire des caractères ou de la
+      ponctuation. Les niveaux vont maintenant du bleu au rouge avec une forme
+      chacun (sans vert), et chaque ligne de l'étape 1 dit où changer ce
+      paramètre dans Paratext. Si Rapport des paramètres du projet est
+      installé, l'étape 12 donne les lettres valides absentes des paramètres
+      de langue.
+  1.4  (1 décembre 2026)
+    * Nouvelle étape 12, « Outils de Phil » : les modules de Phil installés
+      sur cet ordinateur. Si Vérifications personnalisées (cms) de Phil est
+      installé, douze de ses vérifications de rapport sont exécutées ici sur
+      les livres choisis pour la publication, avec les options utilisées en
+      dernier dans le projet, chacune avec son nombre d'endroits et « Aller
+      à ». S'il n'est pas installé, l'étape le dit seulement.
+  1.3  (1 décembre 2026)
+    * Nouveau bouton « Livres : ... » : choisissez les livres qui seront
+      publiés (par exemple seulement le NT). Les autres livres ne sont pas
+      lus, donc aucune étape ne les compte. Le choix est enregistré pour le
+      projet, et un examen n'est comparé qu'à un examen précédent des mêmes
+      livres.
+  1.2  (30 novembre 2026)
+    * Aucun changement visible : ses examens sont maintenant partagés avec le
+      nouveau Préparation à la publication (plusieurs projets).
+  1.1  (30 novembre 2026)
+    * Chaque résultat commence maintenant par une phrase simple qui dit quoi
+      faire, par exemple « 5 livre(s) ont changé depuis la dernière
+      vérification. Veuillez effectuer de nouveau la vérification sur ces
+      livres. » La zone qui l'affiche est plus haute.
+  1.0  (30 novembre 2026)
+    * Première version : paramètres, vérifications de base (y compris les
+      livres modifiés depuis leurs vérifications), inventaires, marqueurs,
+      liste de mots, termes bibliques, passages parallèles, mise en forme
+      spéciale, titres et espaces autour des marqueurs, glossaire et
+      illustrations, et notes, avec « aller à », comparaison avec l'examen
+      précédent et export HTML.
+
+Préparation à la publication (plusieurs projets)  [1.4]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.4  (1 décembre 2026)
+    * Les livres et chapitres d'une priorité choisie s'appliquent maintenant à
+      chaque projet coché, quelles que soient ses priorités ; ce qu'un projet
+      n'a pas est nommé dans sa cellule « Livres choisis » (« absent de ce
+      projet : LUK »).
+  1.3  (1 décembre 2026)
+    * Nouveau bouton « Livres : ... » : un choix pour tous les projets
+      cochés : le choix de chaque projet, les mêmes livres, ou des priorités
+      de Paratext par leur nom (par exemple « Évangiles »). Un projet sans
+      cette priorité est examiné avec tous ses livres, et sa cellule « Livres
+      choisis » le dit.
+  1.2  (1 décembre 2026)
+    * Le classeur a la nouvelle étape « Outils de Phil » : les modules de Phil
+      installés, et les résultats des vérifications de Vérifications
+      personnalisées (cms) de Phil s'il est installé sur l'ordinateur qui crée
+      le classeur.
+  1.1  (1 décembre 2026)
+    * Chaque projet est examiné avec les livres choisis pour la publication
+      dans Préparation à la publication (par exemple seulement le NT). Le
+      classeur a une ligne « Livres choisis », et la liste des projets montre
+      le choix.
+  1.0  (30 novembre 2026)
+    * Première version : les examens de Préparation à la publication sur
+      plusieurs projets cochés, écrits dans un classeur Excel (une colonne par
+      projet, une ligne par étape, les détails groupés sous chaque étape).
+
 Rapport des paramètres du projet  [2.5]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   2.5  (date non notée)
@@ -294,8 +416,16 @@ Titres des livres numérotés  [1.1]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.9]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Vérifications personnalisées (cms) de Phil  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (1 décembre 2026)
+    * Rapport de la table des matières vérifie désormais chaque livre choisi,
+      pas seulement de Genèse à Apocalypse, car BookNames.xml peut aussi
+      contenir des noms pour d'autres livres (par exemple GLO ou TDX). Les
+      livres deutérocanoniques ont les mêmes vérifications que les livres de
+      la Bible. Dans les livres périphériques (FRT, INT, BAK, OTH, CNC, GLO,
+      TDX, NDX, XXA-XXG), seul l'en-tête du livre avant le premier \periph est
+      utilisé, et un marqueur absent n'y est pas signalé.
   1.9  (30 novembre 2026)
     * Tous les rapports lance désormais chaque vérification avec les réglages
       enregistrés pour elle dans le projet (ceux choisis lors de sa dernière

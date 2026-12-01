@@ -7,7 +7,7 @@ namespace PhilsTools
     public static class Strings
     {
 #if !STYLEGUIDE
-        public const string ToolVersion = "3.2";
+        public const string ToolVersion = "3.12";
 #else
         // Install_Style_Guides.exe (built with /p:Product=StyleGuide): its own version.
         public const string StyleGuideToolVersion = "1.0";
@@ -66,6 +66,8 @@ namespace PhilsTools
             { "Refresh", new[] { "Refresh", "Actualizar", "Actualiser" } },
             { "SelectAll", new[] { "Select all", "Marcar todo", "Tout cocher" } },
             { "SelectNone", new[] { "Select none", "Desmarcar todo", "Tout d\u00e9cocher" } },
+            { "SelectUpdates", new[] { "Select updates", "Marcar actualizaciones", "Cocher les mises \u00e0 jour" } },
+            { "SelectNew", new[] { "Select new", "Marcar nuevos", "Cocher les nouveaux" } },
             { "Install", new[] { "Install / update ticked", "Instalar / actualizar los marcados", "Installer / mettre \u00e0 jour" } },
             { "Remove", new[] { "Remove ticked", "Quitar los marcados", "Supprimer les coch\u00e9s" } },
             { "Close", new[] { "Close", "Cerrar", "Fermer" } },

@@ -17,6 +17,9 @@ param(
     [string]$Exe = '',
     # The plugin installed in the video (a key of make_installers.TOOLS).
     [string]$Plugin = 'BulkNotes',
+    # A second plugin ticked and installed together with -Plugin (e.g. PublicationReadinessProjects
+    # beside PublicationReadiness); the pictures keep -Plugin's name.
+    [string]$AlsoPlugin = '',
     # An Azure voice (a name ending in 'Neural'; key and region from AZURE_SPEECH_KEY /
     # AZURE_SPEECH_REGION, see azure_tts.ps1) or a Windows voice (System.Speech).
     [string]$Voice = '',
@@ -287,9 +290,9 @@ New-Item -ItemType Directory -Force $shots, $frames | Out-Null
 
 # What the command line says about the demo plugin: its status (to put back afterwards) and its
 # name in this language. The window sorts the list by name, so the row is found by that name.
-function PluginStatus {
-    $line = @(& $Exe --cli status --lang $Lang | ForEach-Object { "$_" } | Where-Object { $_ -like "P`t$Plugin`t*" })
-    if ($line.Count -eq 0) { throw "no plugin $Plugin in the installer" }
+function PluginStatus([string]$Key = $Plugin) {
+    $line = @(& $Exe --cli status --lang $Lang | ForEach-Object { "$_" } | Where-Object { $_ -like "P`t$Key`t*" })
+    if ($line.Count -eq 0) { throw "no plugin $Key in the installer" }
     $f = $line[0] -split "`t"
     @{ Status = $f[3]; Name = $f[4] }
 }
@@ -303,6 +306,14 @@ $pluginName = $st0.Name
 "removing $Plugin (Windows may ask for administrator permission: click Yes)" | Out-Host
 & $Exe --cli remove $Plugin | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "could not remove $Plugin first" }
+$alsoBefore = $null; $alsoName = $null
+if ($AlsoPlugin) {
+    $a0 = PluginStatus $AlsoPlugin
+    $alsoBefore = $a0.Status; $alsoName = $a0.Name
+    "before: $AlsoPlugin ($alsoName) $alsoBefore; removing it too"
+    & $Exe --cli remove $AlsoPlugin | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "could not remove $AlsoPlugin first" }
+}
 
 $script:proc = $null
 $script:hwnd = [IntPtr]::Zero
@@ -310,6 +321,10 @@ function Restore {
     # The plugin back as it was: removed again if it was not installed before.
     if ($pluginBefore -eq 'NotInstalled') { & $Exe --cli remove $Plugin | Out-Null }
     elseif ((PluginStatus).Status -ne 'Installed') { & $Exe --cli install $Plugin | Out-Null }
+    if ($AlsoPlugin) {
+        if ($alsoBefore -eq 'NotInstalled') { & $Exe --cli remove $AlsoPlugin | Out-Null }
+        elseif ((PluginStatus $AlsoPlugin).Status -ne 'Installed') { & $Exe --cli install $AlsoPlugin | Out-Null }
+    }
 }
 trap {
     if ($script:proc -and -not $script:proc.HasExited) { $script:proc.Kill(); $script:proc.WaitForExit(5000) | Out-Null }
@@ -452,10 +467,18 @@ Start-Sleep -Milliseconds 1000
 # The plugin ticked: its row, the description box, the Install button.
 Show $lv $pluginRow
 [InMsg]::Tick($lv.H, $pluginRow, $true)
+$rows = @($pluginRow)
+if ($AlsoPlugin) {
+    $alsoRow = [InMsg]::FindRow($lv.H, $alsoName)
+    if ($alsoRow -lt 0) { throw "no row named '$alsoName' in the window" }
+    Show $lv $alsoRow
+    [InMsg]::Tick($lv.H, $alsoRow, $true)
+    $rows += $alsoRow
+}
 Start-Sleep -Milliseconds 600
-if (-not [InMsg]::Ticked($lv.H, $pluginRow)) { throw "the row of $Plugin is not ticked" }
+foreach ($r in $rows) { if (-not [InMsg]::Ticked($lv.H, $r)) { throw "row $r is not ticked" } }
 $install = Ctl '*BUTTON*' $installText
-Step 'w3_tick' @(@(, (Row $lv $pluginRow)), @(, (Edits)[0].Rect), @(, $install.Rect)) 0
+Step 'w3_tick' @(@($rows | ForEach-Object { , (Row $lv $_) }), @(, (Edits)[0].Rect), @(, $install.Rect)) 0
 
 # Install: Windows may ask for administrator permission (click Yes).
 "installing $Plugin (Windows may ask for administrator permission: click Yes)" | Out-Host
@@ -463,13 +486,14 @@ Click $install.H
 WaitForLog
 if ([InMsg]::Ticked($lv.H, $pluginRow)) { throw 'the row is still ticked after the install' }
 Show $lv $pluginRow
-Step 'w5_done' @(@(, (Cell $lv $pluginRow 2)), @(, (Edits)[-1].Rect)) -1
+Step 'w5_done' @(@($rows | ForEach-Object { , (Cell $lv $_ 2) }), @(, (Edits)[-1].Rect)) -1
 
 $script:proc.CloseMainWindow() | Out-Null
 $script:proc.WaitForExit(10000) | Out-Null
 if (-not $script:proc.HasExited) { $script:proc.Kill(); $script:proc.WaitForExit(5000) | Out-Null }
 Restore
 "after: $Plugin $((PluginStatus).Status)"
+if ($AlsoPlugin) { "after: $AlsoPlugin $((PluginStatus $AlsoPlugin).Status)" }
 $script:steps | Export-Clixml -LiteralPath $stepsFile
 
 # The short install section for the plugin videos (the standard, section 9): this language's

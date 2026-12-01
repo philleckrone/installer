@@ -62,7 +62,7 @@ try {
   Check (@($tabs).Count -eq 0) "no tabs any more"
   $en = Names $win
   "     EN: $($en -join ' | ')"
-  Check ($en.Count -eq 13 -and (Sorted $en 'en-US')) "13 plugins, alphabetical in English"
+  Check ($en.Count -eq 15 -and (Sorted $en 'en-US')) "15 plugins, alphabetical in English"
 
   # tick one row (space on the focused first row), switch language, check the tick follows the plugin
   $lvH = ListHandle $win
@@ -78,7 +78,7 @@ try {
     Start-Sleep -Milliseconds 500
     $names = Names $win
     "     $($pair[2]): $($names -join ' | ')"
-    Check ($names.Count -eq 13 -and (Sorted $names $pair[1])) "alphabetical in $($pair[2])"
+    Check ($names.Count -eq 15 -and (Sorted $names $pair[1])) "alphabetical in $($pair[2])"
   }
   $now = Names $win
   $ticked = @(0..($now.Count - 1) | ? { [LvText]::Ticked($lvH, $_) } | % { $now[$_] })
@@ -98,19 +98,25 @@ try {
   }
   Check ((ClickWait 'single' $nameX) -eq $true) "a click on the name ticks the row"
   Check ((ClickWait 'single' $statusX) -eq $false) "a click on the status unticks it"
+  # 3.5: a click on the box also selects the row (the highlight stayed on the row selected before).
+  $r0 = [LvText]::ItemRect($lvH, 0); [LvText]::Click($lvH, $r0[0] + 80, [int](($r0[1] + $r0[3]) / 2)); Start-Sleep -Milliseconds 400
+  [LvText]::Click($lvH, $r0[0] + 80, [int](($r0[1] + $r0[3]) / 2)); Start-Sleep -Milliseconds 400   # row 0 selected, its tick back off
   Check ((ClickWait 'single' $boxX) -eq $true) "a click on the box ticks it once (not twice)"
+  $sel = [int][W]::SendMessage($lvH, 0x100C, [IntPtr](-1), [IntPtr]2)   # LVM_GETNEXTITEM, LVNI_SELECTED
+  Check ($sel -eq $row) "a click on the box selects that row (selected: $sel)"
   Check ((ClickWait 'double' $nameX) -eq $true) "a double-click on the name leaves it ticked (two toggles)"
-  Check (@(0..12 | ? { [LvText]::Ticked($lvH, $_) }).Count -eq 1) "no other row was ticked"
+  Check (@(0..14 | ? { [LvText]::Ticked($lvH, $_) }).Count -eq 1) "no other row was ticked"
   [LvText]::Tick($lvH, $row, $false)
 
   # 1.5: the User guide button writes the selected plugin's guide in the window's language (French
-  # now), or the English one when there is none (Style Guide). 1.6: it opens in the installer's own viewer.
+  # now), or the English one when there is none (no plugin in the bundle lacks a French guide since
+  # Style Guide left it in 3.1). 1.6: it opens in the installer's own viewer.
   $names = Names $win
   $btnGuide = All $win | ? { $_.Current.Name -eq "Guide de l'utilisateur" } | Select -First 1
   $logH = [IntPtr]((All $win | ? { $_.Current.ClassName -like '*EDIT*' } | Select -Last 1).Current.NativeWindowHandle)
   $guideDir = Join-Path $env:LOCALAPPDATA 'PhilsTools\guides'
   foreach ($case in @(@('Modification de notes en lot*', 'BulkNotes_UserGuide_fr.rtf', 'Bulk_Notes\plugin\BulkNotes_UserGuide_fr.rtf'),
-                      @('Style Guide*', 'StyleGuide_UserGuide.rtf', 'Style_Guide\plugin\StyleGuide_UserGuide.rtf'))) {
+                      @('Pr*paration * la publication*', 'PublicationReadiness_UserGuide_fr.rtf', 'Publication_Readiness\plugin\PublicationReadiness_UserGuide_fr.rtf'))) {
     $i = [array]::IndexOf($names, ($names | ? { $_ -like $case[0] } | Select -First 1))
     [LvText]::Select($lvH, $i)
     Start-Sleep -Milliseconds 300

@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated November 30, 2026
+ Generated December 1, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,38 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.12  (December 1, 2026)
+  * Carries Publication Readiness 1.8 and Publication Readiness (several
+    projects) 1.4 (a chosen priority's books and chapters apply to every
+    project).
+3.11  (December 1, 2026)
+  * New buttons "Select updates" and "Select new": they tick the tools that
+    have an update, or the tools not installed yet.
+  * Carries Publication Readiness 1.7 and Publication Readiness (several
+    projects) 1.3 (Paratext priorities as the books to be published).
+3.10  (December 1, 2026)
+  * Carries Publication Readiness 1.6 ("Open in Paratext" works for the
+    inventories).
+3.9  (December 1, 2026)
+  * Carries Publication Readiness 1.5 (the new step "Phil's tools", "Open in
+    Paratext") and Publication Readiness (several projects) 1.2.
+  * The description of the selected tool now shows about seven lines, and the
+    bar above it can be dragged to show more.
+3.8  (December 1, 2026)
+  * Carries Phils Custom (cms) Checks 1.10 (Report of TOC checks every book).
+3.7  (December 1, 2026)
+  * Carries Publication Readiness 1.3 and Publication Readiness (several
+    projects) 1.1 (the books to be published).
+3.6  (November 30, 2026)
+  * New plugin: Publication Readiness (several projects). Carries Publication
+    Readiness 1.2.
+3.5  (November 30, 2026)
+  * A click on a plugin's tick box now also selects that row, as a click on
+    its name does (before, the highlight stayed on the row selected earlier).
+3.4  (November 30, 2026)
+  * Carries Publication Readiness 1.1.
+3.3  (November 30, 2026)
+  * New plugin: Publication Readiness.
 3.2  (November 30, 2026)
   * Carries Phils Custom (cms) Checks 1.9.
 3.1  (November 30, 2026)
@@ -204,8 +236,15 @@ Parallel Passages Editor  [1.3]
     * First version: Tools > Parallel Passages Editor... hides books or
       chapters in Paratext's parallel passages list, with a per-project list.
 
-Phils Custom (cms) Checks  [1.9]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Phils Custom (cms) Checks  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (December 1, 2026)
+    * Report of TOC now checks every book you choose, not only Genesis to
+      Revelation, because BookNames.xml can hold names for other books too
+      (for example GLO or TDX). The Deuterocanon gets the same checks as the
+      Bible books. In front and back matter (FRT, INT, BAK, OTH, CNC, GLO,
+      TDX, NDX, XXA-XXG) only the book's header before the first \periph is
+      used, and a missing marker is not reported there.
   1.9  (November 30, 2026)
     * All Reports now runs each check with the settings saved for it in the
       project (the ones chosen when it was last run on its own). Before, each
@@ -271,6 +310,81 @@ Project Settings Report  [2.5]
   1.0  (October 29, 2026)
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
+
+Publication Readiness  [1.8]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.8  (December 1, 2026)
+    * Step 1 names the books and chapters the chosen priorities include that
+      the project does not have ("Chosen for publication but not in this
+      project: GEN 51-55; TOB").
+  1.7  (December 1, 2026)
+    * The "Books: ..." window also offers the project's Paratext priorities
+      (for example "Gospels" or "GEN 1-11"). The priority is remembered, so
+      changes made to it in Paratext are followed; when it names only some
+      chapters, only those are counted (the basic checks and book titles count
+      the whole book).
+  1.6  (December 1, 2026)
+    * "Open in Paratext" on an inventory line (characters or punctuation) said
+      "BookNum must be greater than zero" and opened nothing; it now opens the
+      inventory.
+  1.5  (December 1, 2026)
+    * New button "Open in Paratext": it opens the Paratext tool that deals
+      with the selected line, already filtered, for the book of the selected
+      place: the Wordlist (wrong or undecided spellings), Biblical Terms
+      (missing renderings), Parallel Passages (not checked, or text changed),
+      a basic check with its results list, or the Characters or Punctuation
+      inventory. The levels now use blue to red with a shape each (no green),
+      and each line of step 1 says where in Paratext to change that setting.
+      When Project Settings Report is installed, step 12 lists the valid
+      letters missing from the language settings.
+  1.4  (December 1, 2026)
+    * New step 12, "Phil's tools": which of Phil's plugins are installed on
+      this computer. When Phils Custom (cms) Checks is installed, twelve of
+      its report checks run here on the books chosen for publication, with the
+      options last used in the project, each with its number of places and
+      go-to. When it is not installed, the step only says so.
+  1.3  (December 1, 2026)
+    * New "Books: ..." button: choose the books that will be published (for
+      example only the NT). The other books are not read, so no step counts
+      them. The choice is saved for the project, and a scan is compared only
+      with an earlier scan of the same books.
+  1.2  (November 30, 2026)
+    * No visible change: its checks are now shared with the new Publication
+      Readiness (several projects).
+  1.1  (November 30, 2026)
+    * Each finding now starts with a plain statement of what to do, for
+      example "5 book(s) have changed since the check was last run. Please run
+      the check again on them." The box showing it is taller.
+  1.0  (November 30, 2026)
+    * First version: settings, basic checks (including books changed since
+      their checks), inventories, markers, wordlist, Biblical Terms, parallel
+      passages, special formatting, titles and marker spaces, glossary and
+      figures, and notes, with go-to, comparison with the last run and HTML
+      export.
+
+Publication Readiness (several projects)  [1.4]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.4  (December 1, 2026)
+    * A chosen priority's books and chapters now apply to every ticked
+      project, whatever priorities the project has; what a project does not
+      have is named in its "Books chosen" cell ("not in this project: LUK").
+  1.3  (December 1, 2026)
+    * New "Books: ..." button: one choice for all ticked projects: each
+      project's own choice, the same books, or Paratext priorities by name
+      (for example "Gospels"). A project without that priority is examined
+      with all its books, and its "Books chosen" cell says so.
+  1.2  (December 1, 2026)
+    * The spreadsheet has the new step "Phil's tools": which of Phil's plugins
+      are installed, and the results of the checks of Phils Custom (cms)
+      Checks when it is installed on the computer that makes the spreadsheet.
+  1.1  (December 1, 2026)
+    * Each project is examined with the books chosen for publication in
+      Publication Readiness (for example only the NT). The spreadsheet has a
+      "Books chosen" row, and the list of projects shows the choice.
+  1.0  (November 30, 2026)
+    * First version: the Publication Readiness checks on several ticked
+      projects, written to one Excel spreadsheet (a column per project, a row
+      per step, the details grouped under each step).
 
 Send Notes to Project  [1.3]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

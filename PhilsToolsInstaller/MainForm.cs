@@ -40,6 +40,8 @@ namespace PhilsTools
         readonly Button btnOld = new Button();
         readonly Button btnSelectAll = new Button();
         readonly Button btnSelectNone = new Button();
+        readonly Button btnSelectUpdates = new Button();
+        readonly Button btnSelectNew = new Button();
         readonly Button btnInstall = new Button();
         readonly Button btnRemove = new Button();
         readonly Button btnRefresh = new Button();
@@ -157,12 +159,11 @@ namespace PhilsTools
             tp.Margin = new Padding(0);
             tp.ColumnCount = 1;
             tp.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            tp.RowCount = 5;
+            tp.RowCount = 4;
             tp.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tp.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tp.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tp.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            tp.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
             lblPlugins.AutoSize = true;
             lblPlugins.Font = new Font(Font, FontStyle.Bold);
             lblPlugins.Margin = new Padding(3, 2, 3, 0);
@@ -197,8 +198,17 @@ namespace PhilsTools
             tp.Controls.Add(lblPlugins, 0, 0);
             tp.Controls.Add(lblParatext, 0, 1);
             tp.Controls.Add(oldRow, 0, 2);
-            tp.Controls.Add(lvPlugins, 0, 3);
-            tp.Controls.Add(txtPluginInfo, 0, 4);
+            // The list above, the description below, with a splitter the user can drag (3.9: the box was a
+            // fixed 92 px, about 1.5 lines on a screen with larger text). It starts at about seven lines.
+            split.Dock = DockStyle.Fill;
+            split.Orientation = Orientation.Horizontal;
+            split.Name = "splitInfo";
+            split.SplitterWidth = 6;
+            split.Margin = new Padding(3, 0, 3, 0);
+            split.FixedPanel = FixedPanel.Panel2;
+            split.Panel1.Controls.Add(lvPlugins);
+            split.Panel2.Controls.Add(txtPluginInfo);
+            tp.Controls.Add(split, 0, 3);
             root.Controls.Add(tp, 0, 3);
             lvPlugins.SelectedIndexChanged += delegate { ShowPluginInfo(); };
 
@@ -216,13 +226,15 @@ namespace PhilsTools
             right.AutoSize = true;
             right.WrapContents = false;
             right.Anchor = AnchorStyles.Right;
-            foreach (Button b in new[] { btnSelectAll, btnSelectNone, btnRefresh, btnGuide, btnInstall, btnRemove, btnClose })
+            foreach (Button b in new[] { btnSelectAll, btnSelectNone, btnSelectUpdates, btnSelectNew, btnRefresh, btnGuide, btnInstall, btnRemove, btnClose })
             {
                 b.AutoSize = true;
                 b.Padding = new Padding(6, 2, 6, 2);
             }
             btnSelectAll.Name = "btnSelectAll";
             btnSelectNone.Name = "btnSelectNone";
+            btnSelectUpdates.Name = "btnSelectUpdates";
+            btnSelectNew.Name = "btnSelectNew";
             btnRefresh.Name = "btnRefresh";
             btnGuide.Name = "btnGuide";
             btnInstall.Name = "btnInstall";
@@ -231,6 +243,8 @@ namespace PhilsTools
             btnInstall.Font = new Font(Font, FontStyle.Bold);
             left.Controls.Add(btnSelectAll);
             left.Controls.Add(btnSelectNone);
+            left.Controls.Add(btnSelectUpdates);
+            left.Controls.Add(btnSelectNew);
             left.Controls.Add(btnRefresh);
             left.Controls.Add(btnGuide);
             right.Controls.Add(btnInstall);
@@ -241,6 +255,8 @@ namespace PhilsTools
             root.Controls.Add(bar, 0, 4);
             btnSelectAll.Click += delegate { TickAll(true); };
             btnSelectNone.Click += delegate { TickAll(false); };
+            btnSelectUpdates.Click += delegate { TickStatus(ToolStatus.UpdateAvailable); };
+            btnSelectNew.Click += delegate { TickStatus(ToolStatus.NotInstalled); };
             btnRefresh.Click += delegate { RefreshStatus(); };
             btnGuide.Click += delegate { OpenGuide(); };
             btnInstall.Click += delegate { Start(false); };
@@ -270,6 +286,20 @@ namespace PhilsTools
             for (int i = 0; i < columns; i++) lv.Columns.Add("");
         }
 
+        readonly SplitContainer split = new SplitContainer();
+
+        /// <summary>Gives the description box about seven lines (at least three), whatever the text size.</summary>
+        void SizeInfoBox()
+        {
+            if (split.Height <= 0) return;
+            int line = TextRenderer.MeasureText("Ag", txtPluginInfo.Font).Height;
+            split.Panel2MinSize = Math.Min(line * 3 + 8, split.Height / 2);
+            split.Panel1MinSize = Math.Min(line * 4, split.Height / 3);
+            int want = Math.Min(line * 7 + 10, split.Height / 2);
+            int distance = split.Height - split.SplitterWidth - want;
+            if (distance >= split.Panel1MinSize) split.SplitterDistance = distance;
+        }
+
         static void SetupInfo(TextBox t, string name)
         {
             t.Name = name;
@@ -294,6 +324,8 @@ namespace PhilsTools
             btnOld.Text = Strings.T("OldRemove");
             btnSelectAll.Text = Strings.T("SelectAll");
             btnSelectNone.Text = Strings.T("SelectNone");
+            btnSelectUpdates.Text = Strings.T("SelectUpdates");
+            btnSelectNew.Text = Strings.T("SelectNew");
             btnRefresh.Text = Strings.T("Refresh");
             btnGuide.Text = Strings.T("Guide");
             btnInstall.Text = Strings.T("Install");
@@ -367,6 +399,7 @@ namespace PhilsTools
             lvPlugins.Resize += delegate { SizeColumns(); };
             FitButtons();
             SizeColumns();
+            SizeInfoBox();
         }
 
         void ShowPluginInfo()
@@ -458,6 +491,7 @@ namespace PhilsTools
                 ToolStatus st = PluginRunner.Status((PluginItem)it.Tag, installs);
                 it.UseItemStyleForSubItems = false;
                 it.SubItems[2].Text = StatusText(st);
+                it.SubItems[2].Tag = st;
                 it.SubItems[2].ForeColor = StatusColor(st);
             }
             RefreshOldCopies();
@@ -539,6 +573,13 @@ namespace PhilsTools
             foreach (ListViewItem it in lvPlugins.Items) it.Checked = on;
         }
 
+        /// <summary>"Select updates" / "Select new" (3.11, the user's request): ticks exactly the rows with that status.</summary>
+        void TickStatus(ToolStatus status)
+        {
+            foreach (ListViewItem it in lvPlugins.Items)
+                it.Checked = it.SubItems[2].Tag is ToolStatus && (ToolStatus)it.SubItems[2].Tag == status;
+        }
+
         // -- Install / remove ---------------------------------------------------------------
 
         void Log(string line)
@@ -550,7 +591,7 @@ namespace PhilsTools
         void SetBusy(bool on)
         {
             busy = on;
-            foreach (Control c in new Control[] { lvPlugins, btnOld, btnSelectAll, btnSelectNone, btnRefresh, btnGuide, btnInstall, btnRemove, btnClose, cboLang })
+            foreach (Control c in new Control[] { lvPlugins, btnOld, btnSelectAll, btnSelectNone, btnSelectUpdates, btnSelectNew, btnRefresh, btnGuide, btnInstall, btnRemove, btnClose, cboLang })
                 c.Enabled = !on;
             UseWaitCursor = on;
         }
@@ -659,6 +700,15 @@ namespace PhilsTools
                     hit.Item.Focused = true;
                     hit.Item.Checked = !hit.Item.Checked;
                     return;
+                }
+                // A click on the box: the list ticks it (below), and the row becomes the selected one
+                // too, so the highlight follows the click (3.5, the user's report: it stayed on the
+                // previously selected row).
+                if (hit.Item != null)
+                {
+                    if (!Focused) Focus();
+                    hit.Item.Selected = true;
+                    hit.Item.Focused = true;
                 }
             }
             base.WndProc(ref m);
