@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 1, 2026
+ Generated December 4, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,36 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.20  (December 4, 2026)
+  * Carries Bulk Note Editing 1.7 (change the tag of the ticked notes).
+3.19  (December 4, 2026)
+  * Carries Publication Readiness 1.15 and Publication Readiness (several
+    projects) 1.10 (unresolved and conflict notes now counted as Paratext
+    counts them).
+3.18  (December 3, 2026)
+  * Carries Publication Readiness 1.14 and Publication Readiness (several
+    projects) 1.9 (a double-click on a finding opens its tool in Paratext;
+    long texts wrapped on several lines), and new versions of Phils Custom
+    (cms) Checks, Marker Spaces, Numbered Book Titles, Special Features,
+    Project Settings Report, Custom Stylesheet Editor and Custom Versification
+    Editor, which Publication Readiness can now open.
+3.17  (December 3, 2026)
+  * Carries Publication Readiness 1.13 and Publication Readiness (several
+    projects) 1.8 (a scan can be stopped; long findings readable in a box
+    under the line).
+3.16  (December 2, 2026)
+  * Carries Publication Readiness 1.12 and Publication Readiness (several
+    projects) 1.7 (verses without text, renderings missing in the verse,
+    figures without a caption).
+3.15  (December 2, 2026)
+  * Carries Publication Readiness 1.11 (key words highlighted in the advice
+    box).
+3.14  (December 2, 2026)
+  * Carries Publication Readiness 1.10 and Publication Readiness (several
+    projects) 1.6 (the issues of each stage's checks).
+3.13  (December 2, 2026)
+  * Carries Publication Readiness 1.9 and Publication Readiness (several
+    projects) 1.5 (the project plan and its stages).
 3.12  (December 1, 2026)
   * Carries Publication Readiness 1.8 and Publication Readiness (several
     projects) 1.4 (a chosen priority's books and chapters apply to every
@@ -143,8 +173,12 @@ Back Translation Reapproval  [1.3]
       after the base text is changed, reapproves the verses you tick whose
       back translation did not change.
 
-Bulk Note Editing (experimental)  [1.6]
+Bulk Note Editing (experimental)  [1.7]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.7  (December 4, 2026)
+    * "Change tag of ticked": gives the ticked notes one tag and removes their
+      others (one project at a time; conflict, Wordlist and Biblical Terms
+      notes keep their tags).
   1.6  (November 7, 2026)
     * "Mark ticked as unread" button.
     * Notes you resolve or assign are marked as read.
@@ -165,20 +199,29 @@ Bulk Note Editing (experimental)  [1.6]
     * First version: lists a project's notes with filters, and resolves or
       assigns the ones you tick.
 
-Custom Stylesheet Editor  [1.0]
+Custom Stylesheet Editor  [1.1]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.1  (December 3, 2026)
+    * Publication Readiness 1.14 can open this editor for the project with a
+      double-click on one of its findings.
   1.0  (October 2, 2026)
     * First version: Tools > Custom Stylesheet Editor... edits the project's
       custom.sty.
 
-Custom Versification Editor  [1.0]
+Custom Versification Editor  [1.1]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.1  (December 3, 2026)
+    * Publication Readiness 1.14 can open this editor for the project with a
+      double-click on one of its findings.
   1.0  (October 1, 2026)
     * First version: Tools > Custom Versification Editor... edits the
       project's custom.vrs.
 
-Marker Spaces  [1.3]
+Marker Spaces  [1.4]
 ~~~~~~~~~~~~~~~~~~~~
+  1.4  (December 3, 2026)
+    * Publication Readiness 1.14 can open this window for the project with a
+      double-click on one of its findings.
   1.3  (date not recorded)
     * Smaller changes; details were not recorded.
   1.2  (October 23, 2026)
@@ -190,8 +233,11 @@ Marker Spaces  [1.3]
     * First version: lists spacing problems around markers, one row per
       problem, and fixes the ones you tick.
 
-Numbered Book Titles  [1.1]
+Numbered Book Titles  [1.2]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.2  (December 3, 2026)
+    * Publication Readiness 1.14 can open this window for the project with a
+      double-click on one of its findings.
   1.1  (October 23, 2026)
     * French interface and user guide.
   1.0  (October 19, 2026)
@@ -236,8 +282,11 @@ Parallel Passages Editor  [1.3]
     * First version: Tools > Parallel Passages Editor... hides books or
       chapters in Paratext's parallel passages list, with a per-project list.
 
-Phils Custom (cms) Checks  [1.10]
+Phils Custom (cms) Checks  [1.11]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.11  (December 3, 2026)
+    * Publication Readiness 1.14 can open this list, with that check selected
+      (not run) for the project with a double-click on one of its findings.
   1.10  (December 1, 2026)
     * Report of TOC now checks every book you choose, not only Genesis to
       Revelation, because BookNames.xml can hold names for other books too
@@ -279,8 +328,11 @@ Phils Custom (cms) Checks  [1.10]
     * First version: lists the custom checks it carries and runs them through
       Paratext's own check window, without copying them into the cms folder.
 
-Project Settings Report  [2.5]
+Project Settings Report  [2.6]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  2.6  (December 3, 2026)
+    * Publication Readiness 1.14 can open this report for the project with a
+      double-click on one of its findings.
   2.5  (date not recorded)
     * The "Other settings" group is no longer shown.
   2.3  (date not recorded)
@@ -311,8 +363,61 @@ Project Settings Report  [2.5]
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
 
-Publication Readiness  [1.8]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Publication Readiness  [1.15]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.15  (December 4, 2026)
+    * Project notes: a note's status now comes from its newest comment.
+      Before, a note answered by several people could count as unresolved (or
+      as a conflict note) when Paratext shows it as resolved.
+  1.14  (December 3, 2026)
+    * Double-click a finding on the left (or select it and press Enter) to
+      open the window where it is dealt with, with all its options: the
+      inventories and settings a basic check uses (all of them, e.g. both
+      punctuation inventories, the three capitalization inventories), the
+      Markers inventory, the Wordlist, the Notes window, Assignments and
+      Progress, the project plan, Project properties, Language settings,
+      Quotation rules, Scripture reference settings, or Phil's other plugins
+      (a Phil's tools check opens Phils Custom (cms) Checks with that check
+      selected). The box on the right ends by saying what the double-click
+      opens.
+    * Tooltips of long findings and of cut-off places are wrapped on several
+      lines, inside their list.
+  1.13  (December 3, 2026)
+    * A scan can be stopped: the new "Stop scan" button, or "Books...", which
+      stops the scan and opens the book chooser, so another choice of books or
+      priorities can be made without waiting. Closing the window during a scan
+      also stops it.
+    * A finding too long for its line shows its whole text, wrapped, in a box
+      just below the line, inside the list on the left (before, the tooltip
+      could cover the right side or run off the screen).
+  1.12  (December 2, 2026)
+    * Step 2 now starts with how many verses of the chosen books have text,
+      counted against the project's versification, and lists the verses still
+      without text.
+    * Biblical Terms: the places where none of a term's approved renderings is
+      found in the verse, counted by Paratext's own Biblical Terms code (as
+      its filter Missing renderings shows them).
+    * Figures without a caption are listed. Figures are now found at all:
+      before, the tool missed every \fig with a file name.
+  1.11  (December 2, 2026)
+    * The box on the right now highlights the key words: the level of the
+      selected line (Problem, Check, Note, OK) as a badge in its colour and
+      shape, and the words that say what to do (run, fix, mark, correct...) in
+      bold. Menu names such as "Run basic checks" are left plain.
+  1.10  (December 2, 2026)
+    * Step 2 now gives, under each stage of the project plan, the issues its
+      own checks still find, book by book and check by check, as Paratext
+      counts them. Paratext's Stages Table shows the issues of a stage already
+      marked done under the stage in progress, so they were easy to miss. A
+      stage marked done whose checks still find issues is now to check, with
+      what to do.
+  1.9  (December 2, 2026)
+    * New step 2, "Project plan and progress": whether the project has a
+      project plan and its name, then each stage of the plan with how many of
+      the books and chapters chosen for publication are marked done at that
+      stage (as in Assignments and Progress...), and the books not yet done. A
+      book not done at the plan's last stage is to check. The later steps are
+      now 3 to 13.
   1.8  (December 1, 2026)
     * Step 1 names the books and chapters the chosen priorities include that
       the project does not have ("Chosen for publication but not in this
@@ -362,8 +467,26 @@ Publication Readiness  [1.8]
       figures, and notes, with go-to, comparison with the last run and HTML
       export.
 
-Publication Readiness (several projects)  [1.4]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Publication Readiness (several projects)  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (December 4, 2026)
+    * Project notes: a note's status now comes from its newest comment.
+      Before, a note answered by several people could count as unresolved (or
+      as a conflict note) when Paratext shows it as resolved.
+  1.9  (December 3, 2026)
+    * Long texts in the window are shown on several lines.
+  1.8  (December 3, 2026)
+    * Cancel stops the run sooner, also in the middle of a step.
+  1.7  (December 2, 2026)
+    * New rows: verses with text ("99% drafted"), renderings not found in the
+      verse, and figures without a caption.
+  1.6  (December 2, 2026)
+    * Each stage's cell also gives the issues its own checks still find
+      ("Drafting: 25/27 books, 12 issue(s)"), counted by Paratext itself.
+  1.5  (December 2, 2026)
+    * The spreadsheet has the new step "Project plan and progress": the plan's
+      name and, for each stage, its name and how many of the books chosen are
+      done ("Drafting: 25/27 books").
   1.4  (December 1, 2026)
     * A chosen priority's books and chapters now apply to every ticked
       project, whatever priorities the project has; what a project does not
@@ -400,8 +523,11 @@ Send Notes to Project  [1.3]
     * First version: sends notes from a consultant notes project to the
       project, one chapter at a time, and marks them as sent.
 
-Special Features  [1.7]
+Special Features  [1.8]
 ~~~~~~~~~~~~~~~~~~~~~~~
+  1.8  (December 3, 2026)
+    * Publication Readiness 1.14 can open this list for the project with a
+      double-click on one of its findings.
   1.7  (November 13, 2026)
     * "Kinds: n of m..." chooser: leave out several kinds (e.g. Minor
       divisions).

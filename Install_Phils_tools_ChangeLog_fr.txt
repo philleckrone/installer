@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 1 décembre 2026
+ Généré le 4 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,39 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.20  (4 décembre 2026)
+  * Contient Modification de notes en lot 1.7 (changer l'étiquette des notes
+    cochées).
+3.19  (4 décembre 2026)
+  * Contient Préparation à la publication 1.15 et Préparation à la publication
+    (plusieurs projets) 1.10 (les notes non résolues et de conflit sont
+    maintenant comptées comme Paratext les compte).
+3.18  (3 décembre 2026)
+  * Contient Préparation à la publication 1.14 et Préparation à la publication
+    (plusieurs projets) 1.9 (un double-clic sur un résultat ouvre son outil
+    dans Paratext ; les textes longs sur plusieurs lignes), et de nouvelles
+    versions de Vérifications personnalisées (cms) de Phil, Espaces des
+    marqueurs, Titres des livres numérotés, Mises en forme spéciales, Rapport
+    des paramètres du projet, Éditeur de feuille de style personnalisée et
+    Éditeur de versification personnalisée, que Préparation à la publication
+    peut maintenant ouvrir.
+3.17  (3 décembre 2026)
+  * Contient Préparation à la publication 1.13 et Préparation à la publication
+    (plusieurs projets) 1.8 (un examen peut être arrêté ; les résultats longs
+    se lisent dans un cadre sous la ligne).
+3.16  (2 décembre 2026)
+  * Contient Préparation à la publication 1.12 et Préparation à la publication
+    (plusieurs projets) 1.7 (versets sans texte, équivalents manquants dans le
+    verset, illustrations sans légende).
+3.15  (2 décembre 2026)
+  * Contient Préparation à la publication 1.11 (mots clés mis en évidence dans
+    la zone de conseils).
+3.14  (2 décembre 2026)
+  * Contient Préparation à la publication 1.10 et Préparation à la publication
+    (plusieurs projets) 1.6 (les problèmes des vérifications de chaque étape).
+3.13  (2 décembre 2026)
+  * Contient Préparation à la publication 1.9 et Préparation à la publication
+    (plusieurs projets) 1.5 (le plan de projet et ses étapes).
 3.12  (1 décembre 2026)
   * Contient Préparation à la publication 1.8 et Préparation à la publication
     (plusieurs projets) 1.4 (les livres et chapitres d'une priorité choisie
@@ -136,8 +169,11 @@ MODULES (entre crochets, la version fournie par le programme d'installation)
     * Première version : Outils > Éditeur de correction automatique... modifie
       le fichier autocorrect.txt du projet.
 
-Éditeur de feuille de style personnalisée  [1.0]
+Éditeur de feuille de style personnalisée  [1.1]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.1  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cet éditeur pour le projet
+      par un double-clic sur l'un de ses résultats.
   1.0  (2 octobre 2026)
     * Première version : Outils > Éditeur de feuille de style personnalisée...
       modifie le fichier custom.sty du projet.
@@ -160,8 +196,11 @@ MODULES (entre crochets, la version fournie par le programme d'installation)
       livres ou des chapitres dans la liste des passages parallèles de
       Paratext, avec une liste par projet.
 
-Éditeur de versification personnalisée  [1.0]
+Éditeur de versification personnalisée  [1.1]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.1  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cet éditeur pour le projet
+      par un double-clic sur l'un de ses résultats.
   1.0  (1 octobre 2026)
     * Première version : Outils > Éditeur de versification personnalisée...
       modifie le fichier custom.vrs du projet.
@@ -181,8 +220,11 @@ Envoyer des notes à un projet  [1.3]
     * Première version : envoie des notes d'un projet de notes du consultant
       au projet, un chapitre à la fois, et les marque comme envoyées.
 
-Espaces autour des marqueurs  [1.3]
+Espaces autour des marqueurs  [1.4]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.4  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cette fenêtre pour le
+      projet par un double-clic sur l'un de ses résultats.
   1.3  (date non notée)
     * Modifications mineures ; les détails n'ont pas été notés.
   1.2  (23 octobre 2026)
@@ -216,8 +258,11 @@ Marqueurs numérotés  [1.7]
     * Première version : trouve les marqueurs utilisés avec et sans numéro
       (\mt à côté de \mt1) et les uniformise.
 
-Mises en forme spéciales  [1.7]
+Mises en forme spéciales  [1.8]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.8  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cette liste pour le projet
+      par un double-clic sur l'un de ses résultats.
   1.7  (13 novembre 2026)
     * Sélecteur « Types : n sur m... » : exclure plusieurs types (par ex.
       Divisions mineures).
@@ -241,8 +286,13 @@ Mises en forme spéciales  [1.7]
     * Première version : liste les endroits où les Bibles publiées utilisent
       souvent une mise en forme spéciale, avec leur statut dans le projet.
 
-Modification de notes en lot (expérimental)  [1.6]
+Modification de notes en lot (expérimental)  [1.7]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.7  (4 décembre 2026)
+    * « Changer l'étiquette des cochées » : donne une étiquette aux notes
+      cochées et retire leurs autres étiquettes (un projet à la fois ; les
+      notes de conflit, de la Liste de mots et des Termes bibliques gardent
+      leurs étiquettes).
   1.6  (7 novembre 2026)
     * Bouton « Marquer les notes cochées comme non lues ».
     * Les notes que vous résolvez ou attribuez sont marquées comme lues.
@@ -266,8 +316,68 @@ Modification de notes en lot (expérimental)  [1.6]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
-Préparation à la publication  [1.8]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Préparation à la publication  [1.15]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.15  (4 décembre 2026)
+    * Notes du projet : l'état d'une note vient maintenant de son commentaire
+      le plus récent. Avant, une note à laquelle plusieurs personnes avaient
+      répondu pouvait compter comme non résolue (ou comme note de conflit)
+      alors que Paratext l'affiche résolue.
+  1.14  (3 décembre 2026)
+    * Double-cliquez sur un résultat à gauche (ou sélectionnez-le et appuyez
+      sur Entrée) pour ouvrir la fenêtre où il se traite, avec toutes ses
+      options : les inventaires et paramètres qu'utilise une vérification de
+      base (tous, p. ex. les deux inventaires de ponctuation, les trois des
+      majuscules), l'inventaire de marqueurs, la liste de mots, la fenêtre des
+      notes, Tâches et progrès, le plan du projet, les propriétés du projet,
+      les paramètres de langue, les règles de citation, les paramètres des
+      références, ou les autres plugins de Phil (une vérification des outils
+      de Phil ouvre Vérifications personnalisées (cms) de Phil avec celle-ci
+      sélectionnée). La zone de droite se termine en disant ce qu'ouvre le
+      double-clic.
+    * Les infobulles des résultats longs et des endroits coupés s'affichent
+      sur plusieurs lignes, dans leur liste.
+  1.13  (3 décembre 2026)
+    * Un examen peut être arrêté : le nouveau bouton « Arrêter l'examen », ou
+      « Livres... », qui arrête l'examen et ouvre le choix des livres, pour
+      choisir d'autres livres ou priorités sans attendre. Fermer la fenêtre
+      pendant un examen l'arrête aussi.
+    * Un résultat trop long pour sa ligne affiche tout son texte, sur
+      plusieurs lignes, dans un cadre juste sous la ligne, à l'intérieur de la
+      liste de gauche (avant, l'info-bulle pouvait couvrir la partie droite ou
+      sortir de l'écran).
+  1.12  (2 décembre 2026)
+    * L'étape 2 commence maintenant par le nombre de versets des livres
+      choisis qui ont du texte, comptés selon la versification du projet, et
+      liste les versets encore sans texte.
+    * Termes bibliques : les endroits où aucun équivalent approuvé d'un terme
+      ne se trouve dans le verset, comptés par le code même de Termes
+      bibliques de Paratext (comme les montre son filtre Équivalents
+      manquants).
+    * Les illustrations sans légende sont listées. Les illustrations sont
+      maintenant vraiment trouvées : avant, l'outil manquait tout \fig avec un
+      nom de fichier.
+  1.11  (2 décembre 2026)
+    * La zone de droite met maintenant en évidence les mots clés : le niveau
+      de la ligne choisie (Problème, À vérifier, Note, En ordre) comme une
+      étiquette dans sa couleur et sa forme, et les mots qui disent quoi faire
+      (effectuer, corriger, marquer...) en gras. Les noms de menu comme
+      « Effectuer les vérifications de base » restent normaux.
+  1.10  (2 décembre 2026)
+    * L'étape 2 donne maintenant, sous chaque étape du plan de projet, les
+      problèmes que ses propres vérifications trouvent encore, livre par livre
+      et vérification par vérification, comme Paratext les compte. Le tableau
+      des étapes de Paratext montre les problèmes d'une étape déjà marquée
+      terminée sous l'étape en cours, il était donc facile de les manquer. Une
+      étape marquée terminée dont les vérifications trouvent encore des
+      problèmes est maintenant à vérifier, avec ce qu'il faut faire.
+  1.9  (2 décembre 2026)
+    * Nouvelle étape 2, « Plan de projet et avancement » : si le projet a un
+      plan de projet et son nom, puis chaque étape du plan avec combien des
+      livres et chapitres choisis pour la publication sont marqués terminés à
+      cette étape (comme dans Tâches et avancement...), et les livres pas
+      encore terminés. Un livre non terminé à la dernière étape du plan est à
+      vérifier. Les étapes suivantes sont maintenant de 3 à 13.
   1.8  (1 décembre 2026)
     * L'étape 1 nomme les livres et chapitres que les priorités choisies
       comprennent et que le projet n'a pas (« Choisi pour la publication mais
@@ -323,8 +433,28 @@ Préparation à la publication  [1.8]
       illustrations, et notes, avec « aller à », comparaison avec l'examen
       précédent et export HTML.
 
-Préparation à la publication (plusieurs projets)  [1.4]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Préparation à la publication (plusieurs projets)  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (4 décembre 2026)
+    * Notes du projet : l'état d'une note vient maintenant de son commentaire
+      le plus récent. Avant, une note à laquelle plusieurs personnes avaient
+      répondu pouvait compter comme non résolue (ou comme note de conflit)
+      alors que Paratext l'affiche résolue.
+  1.9  (3 décembre 2026)
+    * Les textes longs de la fenêtre s'affichent sur plusieurs lignes.
+  1.8  (3 décembre 2026)
+    * Annuler arrête le traitement plus tôt, aussi au milieu d'une étape.
+  1.7  (2 décembre 2026)
+    * Nouvelles lignes : versets avec du texte (« 99 % traduit »), équivalents
+      introuvables dans le verset et illustrations sans légende.
+  1.6  (2 décembre 2026)
+    * La cellule de chaque étape donne aussi les problèmes que ses propres
+      vérifications trouvent encore (« Drafting : 25/27 livres, 12
+      problème(s) »), comptés par Paratext lui-même.
+  1.5  (2 décembre 2026)
+    * Le classeur a la nouvelle étape « Plan de projet et avancement » : le
+      nom du plan et, pour chaque étape, son nom et combien des livres choisis
+      sont terminés (« Drafting : 25/27 livres »).
   1.4  (1 décembre 2026)
     * Les livres et chapitres d'une priorité choisie s'appliquent maintenant à
       chaque projet coché, quelles que soient ses priorités ; ce qu'un projet
@@ -351,8 +481,11 @@ Préparation à la publication (plusieurs projets)  [1.4]
       plusieurs projets cochés, écrits dans un classeur Excel (une colonne par
       projet, une ligne par étape, les détails groupés sous chaque étape).
 
-Rapport des paramètres du projet  [2.5]
+Rapport des paramètres du projet  [2.6]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  2.6  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir ce rapport pour le projet
+      par un double-clic sur l'un de ses résultats.
   2.5  (date non notée)
     * Le groupe « Autres paramètres » n'est plus affiché.
   2.3  (date non notée)
@@ -407,8 +540,11 @@ Réapprobation de la traduction inverse  [1.3]
       inverse et, après une modification du texte de base, réapprouve les
       versets cochés dont la traduction inverse n'a pas changé.
 
-Titres des livres numérotés  [1.1]
+Titres des livres numérotés  [1.2]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.2  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cette fenêtre pour le
+      projet par un double-clic sur l'un de ses résultats.
   1.1  (23 octobre 2026)
     * Interface et guide de l'utilisateur en français.
   1.0  (19 octobre 2026)
@@ -416,8 +552,12 @@ Titres des livres numérotés  [1.1]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.10]
+Vérifications personnalisées (cms) de Phil  [1.11]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.11  (3 décembre 2026)
+    * Préparation à la publication 1.14 peut ouvrir cette liste, avec cette
+      vérification sélectionnée (sans l'exécuter) pour le projet par un
+      double-clic sur l'un de ses résultats.
   1.10  (1 décembre 2026)
     * Rapport de la table des matières vérifie désormais chaque livre choisi,
       pas seulement de Genèse à Apocalypse, car BookNames.xml peut aussi
