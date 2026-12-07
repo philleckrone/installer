@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCopyright("Copyright (c) 2026 SIL Global")]
 [assembly: ComVisible(false)]
 // Keep in step with Strings.ToolVersion (3.1 -> 3.1.0.0) and app.manifest's assemblyIdentity.
-[assembly: AssemblyVersion("3.20.0.0")]
-[assembly: AssemblyFileVersion("3.20.0.0")]
-[assembly: AssemblyInformationalVersion("3.20")]
+[assembly: AssemblyVersion("3.22.0.0")]
+[assembly: AssemblyFileVersion("3.22.0.0")]
+[assembly: AssemblyInformationalVersion("3.22")]
 #else
 // Install_Style_Guides.exe (/p:Product=StyleGuide). Keep in step with Strings.StyleGuideToolVersion
 // (1.0 -> 1.0.0.0) and app.styleguide.manifest's assemblyIdentity.

@@ -9,6 +9,12 @@ registrados.
 
 INSTALADOR (Install_Phils_tools.exe)
 ------------------------------------
+3.22  (4 de diciembre de 2026)
+  * Incluye Edición de notas en lote 1.9 (nombres de botones en español y
+    francés).
+3.21  (4 de diciembre de 2026)
+  * Incluye Edición de notas en lote 1.8 (marcar las notas marcadas como no
+    resueltas).
 3.20  (4 de diciembre de 2026)
   * Incluye Edición de notas en lote 1.7 (cambiar la etiqueta de las notas
     marcadas).
@@ -156,8 +162,16 @@ INSTALADOR (Install_Phils_tools.exe)
 COMPLEMENTOS (entre corchetes, la versión que lleva el instalador)
 ------------------------------------------------------------------
 
-Edición de notas en lote (experimental)  [1.7]
+Edición de notas en lote (experimental)  [1.9]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.9  (4 de diciembre de 2026)
+    * El botón "Resolver marcadas" se llama ahora "Marcar resueltas", como
+      "Marcar como no resueltas".
+  1.8  (4 de diciembre de 2026)
+    * "Marcar como no resueltas": vuelve a abrir las notas resueltas marcadas,
+      con un comentario, como lo hace la ventana de Notas de Paratext.
+    * Los botones se reorganizaron: Resolver, Marcar como no resueltas y
+      Asignar en una línea; Cambiar etiqueta y el cuadro de comentario debajo.
   1.7  (4 de diciembre de 2026)
     * "Cambiar etiqueta de marcadas": pone una etiqueta a las notas marcadas y
       les quita las otras (un proyecto a la vez; las notas de conflicto, de la

@@ -9,6 +9,12 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.22  (4 décembre 2026)
+  * Contient Modification de notes en lot 1.9 (noms des boutons en espagnol et
+    en français).
+3.21  (4 décembre 2026)
+  * Contient Modification de notes en lot 1.8 (marquer les notes cochées comme
+    non résolues).
 3.20  (4 décembre 2026)
   * Contient Modification de notes en lot 1.7 (changer l'étiquette des notes
     cochées).
@@ -286,8 +292,17 @@ Mises en forme spéciales  [1.8]
     * Première version : liste les endroits où les Bibles publiées utilisent
       souvent une mise en forme spéciale, avec leur statut dans le projet.
 
-Modification de notes en lot (expérimental)  [1.7]
+Modification de notes en lot (expérimental)  [1.9]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.9  (4 décembre 2026)
+    * Le bouton « Résoudre les cochées » s'appelle maintenant « Marquer comme
+      résolues », comme « Marquer comme non résolues ».
+  1.8  (4 décembre 2026)
+    * « Marquer comme non résolues » : rouvre les notes résolues cochées, avec
+      un commentaire, comme le fait la fenêtre Notes de Paratext.
+    * Les boutons sont réorganisés : Résoudre, Marquer comme non résolues et
+      Attribuer sur une ligne ; Changer l'étiquette et la zone de commentaire
+      en dessous.
   1.7  (4 décembre 2026)
     * « Changer l'étiquette des cochées » : donne une étiquette aux notes
       cochées et retire leurs autres étiquettes (un projet à la fois ; les

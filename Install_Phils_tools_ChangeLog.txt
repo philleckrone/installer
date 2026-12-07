@@ -8,6 +8,10 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.22  (December 4, 2026)
+  * Carries Bulk Note Editing 1.9 (Spanish and French button names).
+3.21  (December 4, 2026)
+  * Carries Bulk Note Editing 1.8 (mark the ticked notes as unresolved).
 3.20  (December 4, 2026)
   * Carries Bulk Note Editing 1.7 (change the tag of the ticked notes).
 3.19  (December 4, 2026)
@@ -173,8 +177,16 @@ Back Translation Reapproval  [1.3]
       after the base text is changed, reapproves the verses you tick whose
       back translation did not change.
 
-Bulk Note Editing (experimental)  [1.7]
+Bulk Note Editing (experimental)  [1.9]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.9  (December 4, 2026)
+    * Spanish and French: the Resolve button is now named like its Unresolve
+      partner ("Marcar resueltas", "Marquer comme résolues").
+  1.8  (December 4, 2026)
+    * "Unresolve ticked": opens the ticked resolved notes again, with a
+      comment, as Paratext's Notes window does.
+    * The buttons are rearranged: Resolve, Unresolve and Assign on one line;
+      Change tag and the comment box below them.
   1.7  (December 4, 2026)
     * "Change tag of ticked": gives the ticked notes one tag and removes their
       others (one project at a time; conflict, Wordlist and Biblical Terms
