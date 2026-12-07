@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 4 décembre 2026
+ Généré le 7 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,10 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.23  (7 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.12 et Préparation à
+    la publication 1.16 / plusieurs projets 1.11 (tous les mots d'un rendu de
+    plusieurs mots des termes bibliques sont ignorés).
 3.22  (4 décembre 2026)
   * Contient Modification de notes en lot 1.9 (noms des boutons en espagnol et
     en français).
@@ -331,8 +335,15 @@ Modification de notes en lot (expérimental)  [1.9]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
-Préparation à la publication  [1.15]
+Préparation à la publication  [1.16]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.16  (7 décembre 2026)
+    * Étape des outils de Phil, Majuscule en milieu de phrase et Rapport des
+      titres de section : quand un rendu de plusieurs mots des termes
+      bibliques (p. ex. Bet Semes) est trouvé, aucun de ses mots n'est
+      signalé, pas seulement le premier. Un rendu ne compte toujours que là où
+      tous ses mots sont présents : le premier mot seul est signalé comme
+      avant.
   1.15  (4 décembre 2026)
     * Notes du projet : l'état d'une note vient maintenant de son commentaire
       le plus récent. Avant, une note à laquelle plusieurs personnes avaient
@@ -448,8 +459,15 @@ Préparation à la publication  [1.15]
       illustrations, et notes, avec « aller à », comparaison avec l'examen
       précédent et export HTML.
 
-Préparation à la publication (plusieurs projets)  [1.10]
+Préparation à la publication (plusieurs projets)  [1.11]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.11  (7 décembre 2026)
+    * Étape des outils de Phil, Majuscule en milieu de phrase et Rapport des
+      titres de section : quand un rendu de plusieurs mots des termes
+      bibliques (p. ex. Bet Semes) est trouvé, aucun de ses mots n'est
+      signalé, pas seulement le premier. Un rendu ne compte toujours que là où
+      tous ses mots sont présents : le premier mot seul est signalé comme
+      avant.
   1.10  (4 décembre 2026)
     * Notes du projet : l'état d'une note vient maintenant de son commentaire
       le plus récent. Avant, une note à laquelle plusieurs personnes avaient
@@ -567,8 +585,14 @@ Titres des livres numérotés  [1.2]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.11]
+Vérifications personnalisées (cms) de Phil  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (7 décembre 2026)
+    * Majuscule en milieu de phrase et Rapport des titres de section : quand
+      un rendu de plusieurs mots des termes bibliques (p. ex. Bet Semes) est
+      trouvé, aucun de ses mots n'est signalé, pas seulement le premier. Un
+      rendu ne compte toujours que là où tous ses mots sont présents : le
+      premier mot seul est signalé comme avant.
   1.11  (3 décembre 2026)
     * Préparation à la publication 1.14 peut ouvrir cette liste, avec cette
       vérification sélectionnée (sans l'exécuter) pour le projet par un

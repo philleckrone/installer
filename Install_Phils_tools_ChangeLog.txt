@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 4, 2026
+ Generated December 7, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,10 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.23  (December 7, 2026)
+  * Carries Phils Custom (cms) Checks 1.12 and Publication Readiness 1.16 /
+    several projects 1.11 (every word of a multi-word Biblical Terms rendering
+    is skipped).
 3.22  (December 4, 2026)
   * Carries Bulk Note Editing 1.9 (Spanish and French button names).
 3.21  (December 4, 2026)
@@ -294,8 +298,13 @@ Parallel Passages Editor  [1.3]
     * First version: Tools > Parallel Passages Editor... hides books or
       chapters in Paratext's parallel passages list, with a per-project list.
 
-Phils Custom (cms) Checks  [1.11]
+Phils Custom (cms) Checks  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (December 7, 2026)
+    * Mid-sentence Capital and Report of Section heads: when a Biblical Terms
+      rendering of several words (e.g. Bet Semes) is found, none of its words
+      is flagged, not only the first one. A rendering still counts only where
+      all its words are there: the first word alone is flagged as before.
   1.11  (December 3, 2026)
     * Publication Readiness 1.14 can open this list, with that check selected
       (not run) for the project with a double-click on one of its findings.
@@ -375,8 +384,14 @@ Project Settings Report  [2.6]
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
 
-Publication Readiness  [1.15]
+Publication Readiness  [1.16]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.16  (December 7, 2026)
+    * Phil's tools step, Mid-sentence Capital and Report of Section heads:
+      when a Biblical Terms rendering of several words (e.g. Bet Semes) is
+      found, none of its words is flagged, not only the first one. A rendering
+      still counts only where all its words are there: the first word alone is
+      flagged as before.
   1.15  (December 4, 2026)
     * Project notes: a note's status now comes from its newest comment.
       Before, a note answered by several people could count as unresolved (or
@@ -479,8 +494,14 @@ Publication Readiness  [1.15]
       figures, and notes, with go-to, comparison with the last run and HTML
       export.
 
-Publication Readiness (several projects)  [1.10]
+Publication Readiness (several projects)  [1.11]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.11  (December 7, 2026)
+    * Phil's tools step, Mid-sentence Capital and Report of Section heads:
+      when a Biblical Terms rendering of several words (e.g. Bet Semes) is
+      found, none of its words is flagged, not only the first one. A rendering
+      still counts only where all its words are there: the first word alone is
+      flagged as before.
   1.10  (December 4, 2026)
     * Project notes: a note's status now comes from its newest comment.
       Before, a note answered by several people could count as unresolved (or

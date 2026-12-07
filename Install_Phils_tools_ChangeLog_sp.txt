@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Instalar las herramientas de Paratext de Phil - Registro de cambios
- Generado el 4 de diciembre de 2026
+ Generado el 7 de diciembre de 2026
 ==============================================================================
 
 Lo que cambió en Install_Phils_tools.exe y en cada complemento que instala, de
@@ -9,6 +9,10 @@ registrados.
 
 INSTALADOR (Install_Phils_tools.exe)
 ------------------------------------
+3.23  (7 de diciembre de 2026)
+  * Incluye Verificaciones personalizadas (cms) de Phil 1.12 y Preparación
+    para la publicación 1.16 / varios proyectos 1.11 (se omiten todas las
+    palabras de una traducción de varias palabras de los Términos bíblicos).
 3.22  (4 de diciembre de 2026)
   * Incluye Edición de notas en lote 1.9 (nombres de botones en español y
     francés).
@@ -332,8 +336,15 @@ Marcadores numerados  [1.7]
     * Primera versión: encuentra marcadores usados con y sin número (\mt junto
       a \mt1) y los unifica.
 
-Preparación para la publicación  [1.15]
+Preparación para la publicación  [1.16]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.16  (7 de diciembre de 2026)
+    * Paso de las herramientas de Phil, Mayúscula a mitad de oración e Informe
+      de los encabezados de sección: cuando se encuentra una traducción de
+      varias palabras de los Términos bíblicos (p. ej. Bet Semes), no se marca
+      ninguna de sus palabras, no solo la primera. Una traducción sigue
+      contando solo donde están todas sus palabras: la primera palabra sola se
+      marca como antes.
   1.15  (4 de diciembre de 2026)
     * Notas del proyecto: el estado de una nota viene ahora de su comentario
       más reciente. Antes, una nota respondida por varias personas podía
@@ -446,8 +457,15 @@ Preparación para la publicación  [1.15]
       títulos y espacios de marcadores, glosario e ilustraciones, y notas, con
       ir a, comparación con la revisión anterior y exportación a HTML.
 
-Preparación para la publicación (varios proyectos)  [1.10]
+Preparación para la publicación (varios proyectos)  [1.11]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.11  (7 de diciembre de 2026)
+    * Paso de las herramientas de Phil, Mayúscula a mitad de oración e Informe
+      de los encabezados de sección: cuando se encuentra una traducción de
+      varias palabras de los Términos bíblicos (p. ej. Bet Semes), no se marca
+      ninguna de sus palabras, no solo la primera. Una traducción sigue
+      contando solo donde están todas sus palabras: la primera palabra sola se
+      marca como antes.
   1.10  (4 de diciembre de 2026)
     * Notas del proyecto: el estado de una nota viene ahora de su comentario
       más reciente. Antes, una nota respondida por varias personas podía
@@ -555,8 +573,14 @@ Títulos de libros numerados  [1.2]
     * Primera versión: encuentra los libros numerados (1 Samuel, 2 Reyes...)
       cuyos títulos siguen otro estilo, y cambia las líneas que usted marque.
 
-Verificaciones personalizadas (cms) de Phil  [1.11]
+Verificaciones personalizadas (cms) de Phil  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (7 de diciembre de 2026)
+    * Mayúscula a mitad de oración: cuando se encuentra una traducción de
+      varias palabras de los Términos bíblicos (p. ej. Bet Semes), no se marca
+      ninguna de sus palabras, no solo la primera. Una traducción sigue
+      contando solo donde están todas sus palabras: la primera palabra sola se
+      marca como antes.
   1.11  (3 de diciembre de 2026)
     * Preparación para la publicación 1.14 puede abrir esta lista, con esa
       verificación seleccionada (sin ejecutarla) para el proyecto con un doble
