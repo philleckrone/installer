@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 7 décembre 2026
+ Généré le 8 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,17 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.26  (8 décembre 2026)
+  * Contient Modification de notes en lot 1.10 (les notes de la Liste de mots
+    et des Termes bibliques sont affichées à part, avec leur mot ou terme).
+3.25  (8 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.14 (les tableaux des
+    rapports se trient d'un clic sur le titre d'une colonne).
+3.24  (8 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.13 et Préparation à
+    la publication 1.17 / plusieurs projets 1.12 (Examen des guillemets : une
+    citation non fermée est signalée au paragraphe où elle aurait dû être
+    fermée, et les guillemets de continuation à deux marques sont reconnus).
 3.23  (7 décembre 2026)
   * Contient Vérifications personnalisées (cms) de Phil 1.12 et Préparation à
     la publication 1.16 / plusieurs projets 1.11 (tous les mots d'un rendu de
@@ -296,8 +307,18 @@ Mises en forme spéciales  [1.8]
     * Première version : liste les endroits où les Bibles publiées utilisent
       souvent une mise en forme spéciale, avec leur statut dans le projet.
 
-Modification de notes en lot (expérimental)  [1.9]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Modification de notes en lot (expérimental)  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (8 décembre 2026)
+    * « Type de note » (à côté de « Afficher ») : Notes ordinaires, Notes de
+      la Liste de mots, Notes des Termes bibliques ou Toutes les notes. Par
+      défaut les notes ordinaires sont affichées, donc les notes de la Liste
+      de mots et des Termes bibliques sont vues à part ; la ligne sous la
+      liste indique combien le type de note en masque.
+    * Une colonne « Mot / terme » montre le mot d'une note de la Liste de
+      mots, ou le terme d'une note des Termes bibliques avec sa
+      translittération et son sens. Triez selon elle pour garder ensemble les
+      notes de chaque mot ou terme. Le filtre Mots y cherche aussi.
   1.9  (4 décembre 2026)
     * Le bouton « Résoudre les cochées » s'appelle maintenant « Marquer comme
       résolues », comme « Marquer comme non résolues ».
@@ -335,8 +356,20 @@ Modification de notes en lot (expérimental)  [1.9]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
-Préparation à la publication  [1.16]
+Préparation à la publication  [1.17]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.17  (8 décembre 2026)
+    * Étape des outils de Phil, Examen des guillemets : quand les règles de
+      guillemets donnent deux marques pour un niveau (p. ex. “|‘), ses
+      guillemets de continuation sont maintenant reconnus. Une citation encore
+      ouverte là où un nouveau paragraphe commence sans son guillemet de
+      continuation est maintenant signalée à cet endroit, avec la référence de
+      ce paragraphe, au lieu de rester ouverte jusqu'à la fin du livre et de
+      faire paraître non fermées toutes les citations suivantes (un projet
+      montrait 1724 citations non fermées sur plus de 100 niveaux). La section
+      3 les groupe par livre. Un guillemet fermant qui termine une citation
+      ouverte par un tiret (règles “|— ”) n'est plus signalé comme fermant
+      orphelin.
   1.16  (7 décembre 2026)
     * Étape des outils de Phil, Majuscule en milieu de phrase et Rapport des
       titres de section : quand un rendu de plusieurs mots des termes
@@ -459,8 +492,20 @@ Préparation à la publication  [1.16]
       illustrations, et notes, avec « aller à », comparaison avec l'examen
       précédent et export HTML.
 
-Préparation à la publication (plusieurs projets)  [1.11]
+Préparation à la publication (plusieurs projets)  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (8 décembre 2026)
+    * Étape des outils de Phil, Examen des guillemets : quand les règles de
+      guillemets donnent deux marques pour un niveau (p. ex. “|‘), ses
+      guillemets de continuation sont maintenant reconnus. Une citation encore
+      ouverte là où un nouveau paragraphe commence sans son guillemet de
+      continuation est maintenant signalée à cet endroit, avec la référence de
+      ce paragraphe, au lieu de rester ouverte jusqu'à la fin du livre et de
+      faire paraître non fermées toutes les citations suivantes (un projet
+      montrait 1724 citations non fermées sur plus de 100 niveaux). La section
+      3 les groupe par livre. Un guillemet fermant qui termine une citation
+      ouverte par un tiret (règles “|— ”) n'est plus signalé comme fermant
+      orphelin.
   1.11  (7 décembre 2026)
     * Étape des outils de Phil, Majuscule en milieu de phrase et Rapport des
       titres de section : quand un rendu de plusieurs mots des termes
@@ -585,8 +630,27 @@ Titres des livres numérotés  [1.2]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.12]
+Vérifications personnalisées (cms) de Phil  [1.14]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.14  (8 décembre 2026)
+    * Rapport des titres de section, Rapport des titres, Rapport des légendes
+      d'illustrations (maintenant 1.2), Rapport des styles imbriqués, Notes de
+      bas de page et Références des termes bibliques. Un clic sur le titre
+      d'une colonne du rapport HTML trie son tableau selon cette colonne, et
+      un nouveau clic inverse l'ordre. Les références sont triées par livre,
+      chapitre et verset, les nombres comme des nombres et le texte sans tenir
+      compte des accents. Les cellules vides vont à la fin.
+  1.13  (8 décembre 2026)
+    * Examen des guillemets : quand les règles de guillemets donnent deux
+      marques pour un niveau (p. ex. “|‘), ses guillemets de continuation sont
+      maintenant reconnus. Une citation encore ouverte là où un nouveau
+      paragraphe commence sans son guillemet de continuation est maintenant
+      signalée à cet endroit, avec la référence de ce paragraphe, au lieu de
+      rester ouverte jusqu'à la fin du livre et de faire paraître non fermées
+      toutes les citations suivantes (un projet montrait 1724 citations non
+      fermées sur plus de 100 niveaux). La section 3 les groupe par livre. Un
+      guillemet fermant qui termine une citation ouverte par un tiret (règles
+      “|— ”) n'est plus signalé comme fermant orphelin.
   1.12  (7 décembre 2026)
     * Majuscule en milieu de phrase et Rapport des titres de section : quand
       un rendu de plusieurs mots des termes bibliques (p. ex. Bet Semes) est

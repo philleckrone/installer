@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Instalar las herramientas de Paratext de Phil - Registro de cambios
- Generado el 7 de diciembre de 2026
+ Generado el 8 de diciembre de 2026
 ==============================================================================
 
 Lo que cambió en Install_Phils_tools.exe y en cada complemento que instala, de
@@ -9,6 +9,17 @@ registrados.
 
 INSTALADOR (Install_Phils_tools.exe)
 ------------------------------------
+3.26  (8 de diciembre de 2026)
+  * Incluye Edición de notas en lote 1.10 (las notas de la Lista de palabras y
+    de Términos bíblicos se muestran aparte, con su palabra o término).
+3.25  (8 de diciembre de 2026)
+  * Incluye Verificaciones personalizadas (cms) de Phil 1.14 (las tablas de
+    los informes se ordenan con un clic en el título de una columna).
+3.24  (8 de diciembre de 2026)
+  * Incluye Verificaciones personalizadas (cms) de Phil 1.13 y Preparación
+    para la publicación 1.17 / varios proyectos 1.12 (Examinador de comillas:
+    una cita sin cerrar se indica en el párrafo donde debía cerrarse, y se
+    reconocen los continuadores de dos marcas).
 3.23  (7 de diciembre de 2026)
   * Incluye Verificaciones personalizadas (cms) de Phil 1.12 y Preparación
     para la publicación 1.16 / varios proyectos 1.11 (se omiten todas las
@@ -166,8 +177,19 @@ INSTALADOR (Install_Phils_tools.exe)
 COMPLEMENTOS (entre corchetes, la versión que lleva el instalador)
 ------------------------------------------------------------------
 
-Edición de notas en lote (experimental)  [1.9]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Edición de notas en lote (experimental)  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (8 de diciembre de 2026)
+    * "Tipo de nota" (junto a "Mostrar"): Notas normales, Notas de la Lista de
+      palabras, Notas de Términos bíblicos o Todas las notas. Por omisión se
+      muestran las notas normales, así que las notas de la Lista de palabras y
+      de Términos bíblicos se ven aparte; la línea debajo de la lista dice
+      cuántas oculta el tipo de nota.
+    * Una columna "Palabra / término" muestra la palabra de una nota de la
+      Lista de palabras, o el término de una nota de Términos bíblicos con su
+      transliteración y su significado. Ordene por ella para mantener juntas
+      las notas de cada palabra o término. El filtro Palabras también la
+      busca.
   1.9  (4 de diciembre de 2026)
     * El botón "Resolver marcadas" se llama ahora "Marcar resueltas", como
       "Marcar como no resueltas".
@@ -336,8 +358,18 @@ Marcadores numerados  [1.7]
     * Primera versión: encuentra marcadores usados con y sin número (\mt junto
       a \mt1) y los unifica.
 
-Preparación para la publicación  [1.16]
+Preparación para la publicación  [1.17]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.17  (8 de diciembre de 2026)
+    * Paso de las herramientas de Phil, Examinador de comillas: cuando las
+      reglas de comillas dan dos marcas para un nivel (p. ej. “|‘), ahora se
+      reconocen sus continuadores. Una cita que sigue abierta donde empieza un
+      párrafo nuevo sin su continuador se indica ahora allí, con la referencia
+      de ese párrafo, en vez de quedar abierta hasta el fin del libro y hacer
+      que todas las citas siguientes parezcan sin cerrar (un proyecto mostraba
+      1724 citas sin cerrar en más de 100 niveles). La sección 3 las agrupa
+      por libro. Una comilla de cierre que termina una cita abierta con raya
+      (reglas “|— ”) ya no se indica como cierre sin apertura.
   1.16  (7 de diciembre de 2026)
     * Paso de las herramientas de Phil, Mayúscula a mitad de oración e Informe
       de los encabezados de sección: cuando se encuentra una traducción de
@@ -457,8 +489,18 @@ Preparación para la publicación  [1.16]
       títulos y espacios de marcadores, glosario e ilustraciones, y notas, con
       ir a, comparación con la revisión anterior y exportación a HTML.
 
-Preparación para la publicación (varios proyectos)  [1.11]
+Preparación para la publicación (varios proyectos)  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (8 de diciembre de 2026)
+    * Paso de las herramientas de Phil, Examinador de comillas: cuando las
+      reglas de comillas dan dos marcas para un nivel (p. ej. “|‘), ahora se
+      reconocen sus continuadores. Una cita que sigue abierta donde empieza un
+      párrafo nuevo sin su continuador se indica ahora allí, con la referencia
+      de ese párrafo, en vez de quedar abierta hasta el fin del libro y hacer
+      que todas las citas siguientes parezcan sin cerrar (un proyecto mostraba
+      1724 citas sin cerrar en más de 100 niveles). La sección 3 las agrupa
+      por libro. Una comilla de cierre que termina una cita abierta con raya
+      (reglas “|— ”) ya no se indica como cierre sin apertura.
   1.11  (7 de diciembre de 2026)
     * Paso de las herramientas de Phil, Mayúscula a mitad de oración e Informe
       de los encabezados de sección: cuando se encuentra una traducción de
@@ -573,8 +615,26 @@ Títulos de libros numerados  [1.2]
     * Primera versión: encuentra los libros numerados (1 Samuel, 2 Reyes...)
       cuyos títulos siguen otro estilo, y cambia las líneas que usted marque.
 
-Verificaciones personalizadas (cms) de Phil  [1.12]
+Verificaciones personalizadas (cms) de Phil  [1.14]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.14  (8 de diciembre de 2026)
+    * Informe de los encabezados de sección, Informe de los títulos, Informe
+      de leyendas de figuras (ahora 1.2), Informe de estilos anidados, Informe
+      de las notas al pie y Referencia de términos bíblicos: un clic en el
+      título de una columna del informe HTML ordena su tabla por esa columna,
+      y otro clic invierte el orden. Las referencias se ordenan por libro,
+      capítulo y versículo, los números como números y el texto sin tener en
+      cuenta los acentos. Las celdas vacías van al final.
+  1.13  (8 de diciembre de 2026)
+    * Examinador de comillas: cuando las reglas de comillas dan dos marcas
+      para un nivel (p. ej. “|‘), ahora se reconocen sus continuadores. Una
+      cita que sigue abierta donde empieza un párrafo nuevo sin su continuador
+      se indica ahora allí, con la referencia de ese párrafo, en vez de quedar
+      abierta hasta el fin del libro y hacer que todas las citas siguientes
+      parezcan sin cerrar (un proyecto mostraba 1724 citas sin cerrar en más
+      de 100 niveles). La sección 3 las agrupa por libro. Una comilla de
+      cierre que termina una cita abierta con raya (reglas “|— ”) ya no se
+      indica como cierre sin apertura.
   1.12  (7 de diciembre de 2026)
     * Mayúscula a mitad de oración: cuando se encuentra una traducción de
       varias palabras de los Términos bíblicos (p. ej. Bet Semes), no se marca

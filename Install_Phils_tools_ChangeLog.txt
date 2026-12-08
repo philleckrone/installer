@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 7, 2026
+ Generated December 8, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,17 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.26  (December 8, 2026)
+  * Carries Bulk Note Editing 1.10 (Wordlist and Biblical Terms notes listed
+    apart, with their word or term).
+3.25  (December 8, 2026)
+  * Carries Phils Custom (cms) Checks 1.14 (report tables can be sorted by
+    clicking a column title).
+3.24  (December 8, 2026)
+  * Carries Phils Custom (cms) Checks 1.13 and Publication Readiness 1.17 /
+    several projects 1.12 (Quotation Examiner: an unclosed quotation is
+    reported at the paragraph where it should have closed, and continuers with
+    two marks are recognised).
 3.23  (December 7, 2026)
   * Carries Phils Custom (cms) Checks 1.12 and Publication Readiness 1.16 /
     several projects 1.11 (every word of a multi-word Biblical Terms rendering
@@ -181,8 +192,17 @@ Back Translation Reapproval  [1.3]
       after the base text is changed, reapproves the verses you tick whose
       back translation did not change.
 
-Bulk Note Editing (experimental)  [1.9]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Bulk Note Editing (experimental)  [1.10]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.10  (December 8, 2026)
+    * "Note type" (beside "Show"): Regular notes, Wordlist notes, Biblical
+      Terms notes or All notes. Regular notes are shown by default, so
+      Wordlist and Biblical Terms notes are listed apart; the line below the
+      list says how many the note type hides.
+    * A "Word / Term" column shows the word of a Wordlist note, or the term of
+      a Biblical Terms note with its transliteration and meaning. Sort by it
+      to keep each word's or term's notes together. The Words filter also
+      searches it.
   1.9  (December 4, 2026)
     * Spanish and French: the Resolve button is now named like its Unresolve
       partner ("Marcar resueltas", "Marquer comme résolues").
@@ -298,8 +318,24 @@ Parallel Passages Editor  [1.3]
     * First version: Tools > Parallel Passages Editor... hides books or
       chapters in Paratext's parallel passages list, with a per-project list.
 
-Phils Custom (cms) Checks  [1.12]
+Phils Custom (cms) Checks  [1.14]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.14  (December 8, 2026)
+    * Report of Section heads, Report of Titles, Report of Figure captions
+      (now 1.2), Report of Nested Styles, Footnotes and Biblical Terms
+      Reference: click a column title in the HTML report to sort its table by
+      that column, and click again to reverse the order. References sort in
+      book, chapter and verse order, numbers as numbers, and text ignoring
+      accents. Empty cells go last.
+  1.13  (December 8, 2026)
+    * Quotation Examiner: when the quotation rules give two marks for a level
+      (e.g. “|‘), its continuers are now recognised. A quotation still open
+      where a new paragraph starts without its continuer is now reported
+      there, with that paragraph's reference, instead of staying open to the
+      end of the book and making every later quotation look unclosed (one
+      project showed 1724 unclosed quotations at 100+ levels). Section 3 lists
+      them by book. A closing mark that ends a quotation opened with a dash
+      (rules “|— ”) is no longer reported as having no opener.
   1.12  (December 7, 2026)
     * Mid-sentence Capital and Report of Section heads: when a Biblical Terms
       rendering of several words (e.g. Bet Semes) is found, none of its words
@@ -384,8 +420,18 @@ Project Settings Report  [2.6]
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
 
-Publication Readiness  [1.16]
+Publication Readiness  [1.17]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.17  (December 8, 2026)
+    * Phil's tools step, Quotation Examiner: when the quotation rules give two
+      marks for a level (e.g. “|‘), its continuers are now recognised. A
+      quotation still open where a new paragraph starts without its continuer
+      is now reported there, with that paragraph's reference, instead of
+      staying open to the end of the book and making every later quotation
+      look unclosed (one project showed 1724 unclosed quotations at 100+
+      levels). Section 3 lists them by book. A closing mark that ends a
+      quotation opened with a dash (rules “|— ”) is no longer reported as
+      having no opener.
   1.16  (December 7, 2026)
     * Phil's tools step, Mid-sentence Capital and Report of Section heads:
       when a Biblical Terms rendering of several words (e.g. Bet Semes) is
@@ -494,8 +540,18 @@ Publication Readiness  [1.16]
       figures, and notes, with go-to, comparison with the last run and HTML
       export.
 
-Publication Readiness (several projects)  [1.11]
+Publication Readiness (several projects)  [1.12]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.12  (December 8, 2026)
+    * Phil's tools step, Quotation Examiner: when the quotation rules give two
+      marks for a level (e.g. “|‘), its continuers are now recognised. A
+      quotation still open where a new paragraph starts without its continuer
+      is now reported there, with that paragraph's reference, instead of
+      staying open to the end of the book and making every later quotation
+      look unclosed (one project showed 1724 unclosed quotations at 100+
+      levels). Section 3 lists them by book. A closing mark that ends a
+      quotation opened with a dash (rules “|— ”) is no longer reported as
+      having no opener.
   1.11  (December 7, 2026)
     * Phil's tools step, Mid-sentence Capital and Report of Section heads:
       when a Biblical Terms rendering of several words (e.g. Bet Semes) is
