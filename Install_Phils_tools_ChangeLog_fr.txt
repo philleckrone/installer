@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 8 décembre 2026
+ Généré le 9 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,10 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.27  (9 décembre 2026)
+  * Les modules qui demandent votre attention viennent en tête de liste : ceux
+    qui ont une mise à jour, puis ceux qui ne sont pas installés, puis les
+    modules installés, chaque groupe par ordre alphabétique.
 3.26  (8 décembre 2026)
   * Contient Modification de notes en lot 1.10 (les notes de la Liste de mots
     et des Termes bibliques sont affichées à part, avec leur mot ou terme).

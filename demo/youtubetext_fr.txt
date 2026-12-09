@@ -9,10 +9,10 @@ https://short.do/HgUb7T
 0:44 Où l'enregistrer ?
 0:52 Windows dit avoir protégé l'ordinateur. Que faire ?
 1:15 Que montre le programme d'installation ?
-1:36 Comment savoir ce qui est installé ou à mettre à jour ?
-1:49 Où est le guide de l'utilisateur d'un outil ?
-2:05 Comment installer un module ?
-2:27 Où trouver les outils dans Paratext ?
+1:41 Comment savoir ce qui est installé ou à mettre à jour ?
+2:00 Où est le guide de l'utilisateur d'un outil ?
+2:16 Comment installer un module ?
+2:38 Où trouver les outils dans Paratext ?
 
 Créé avec Claude AI.
 Narration : voix générée par IA (Microsoft Azure AI Speech, voix « Rémy »).

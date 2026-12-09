@@ -9,10 +9,10 @@ https://short.do/HgUb7T
 0:49 ¿Dónde lo guardo?
 0:56 Windows dice que protegió el equipo. ¿Qué hago?
 1:23 ¿Qué muestra el instalador?
-1:45 ¿Cómo sé qué está instalado o necesita actualizarse?
-2:01 ¿Dónde está la guía del usuario de una herramienta?
-2:19 ¿Cómo instalo un complemento?
-2:46 ¿Dónde encuentro las herramientas en Paratext?
+1:50 ¿Cómo sé qué está instalado o necesita actualizarse?
+2:15 ¿Dónde está la guía del usuario de una herramienta?
+2:33 ¿Cómo instalo un complemento?
+3:00 ¿Dónde encuentro las herramientas en Paratext?
 
 Creado con Claude AI.
 Narración: voz generada por IA (Microsoft Azure AI Speech, voz "Jorge").

@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-  UI test of Install_Phils_tools.exe (1.3+): no CMS tab, plugins sorted by name in EN/ES/FR, ticks kept
+  UI test of Install_Phils_tools.exe (1.3+): no CMS tab, plugins sorted by status (3.27: updates,
+  not installed, installed) then by name in EN/ES/FR, ticks kept
   across a language switch, the CLI refusing CMS installs, and the removal of old CMS copies from a
   scratch cms folder (hand-edited file kept as .bak; Project Checker and foreign files untouched).
   Installs nothing. powershell -ExecutionPolicy Bypass -File Installer\tests\ui_test.ps1 [-Exe PATH]
@@ -48,9 +49,31 @@ function ByName($el, $name) { All $el | ? { $_.Current.Name -eq $name } | Select
 Add-Type -Path (Join-Path $PSScriptRoot 'lvtext.cs')
 function ListHandle($win) { [IntPtr](All $win | ? { $_.Current.ClassName -like '*SysListView32*' } | Select -First 1).Current.NativeWindowHandle }
 function Names($win) { $h = ListHandle $win; @(0..([LvText]::Count($h) - 1) | % { [LvText]::ItemText($h, $_) }) }
-function Sorted($names, $culture) {
+# 3.27: rows needing attention first (Update available, Not installed, Installed, other), then by name.
+# Each plugin's status comes from the CLI (same machine, same installs), by its name in that language.
+function Ranks($lang) {
+  $old = [Console]::OutputEncoding; [Console]::OutputEncoding = [Text.Encoding]::UTF8
+  # A WinExe: PowerShell waits for it and captures its output only through a pipe.
+  try { $lines = (& $exe --cli status --lang $lang | Out-String) -split "`r?`n" } finally { [Console]::OutputEncoding = $old }
+  $r = @{}
+  foreach ($l in $lines) {
+    $f = $l -split "`t"
+    if ($f[0] -ne 'P' -or $f.Count -lt 5) { continue }
+    $r[$f[4]] = switch ($f[3]) { 'UpdateAvailable' { 0 } 'NotInstalled' { 1 } 'Installed' { 2 } default { 3 } }
+  }
+  $r
+}
+function Sorted($names, $culture, $lang) {
+  $ranks = Ranks $lang
+  if (@($names | ? { -not $ranks.ContainsKey($_) }).Count -gt 0) { return $false }
   $c = [StringComparer]::Create([Globalization.CultureInfo]::new($culture), $true)
-  $copy = [string[]]$names.Clone(); [Array]::Sort($copy, $c); ($copy -join '|') -eq ($names -join '|')
+  for ($i = 1; $i -lt $names.Count; $i++) {
+    $a = $names[$i - 1]; $b = $names[$i]
+    if ($ranks[$a] -gt $ranks[$b]) { return $false }
+    if ($ranks[$a] -eq $ranks[$b] -and $c.Compare($a, $b) -gt 0) { return $false }
+  }
+  "     statuses: $(($names | % { $ranks[$_] }) -join '')" | Out-Host
+  $true
 }
 
 $p = Start-Process $exe -ArgumentList '--lang', 'en', '--cmsdir', "`"$work`"" -PassThru
@@ -62,14 +85,14 @@ try {
   Check (@($tabs).Count -eq 0) "no tabs any more"
   $en = Names $win
   "     EN: $($en -join ' | ')"
-  Check ($en.Count -eq 15 -and (Sorted $en 'en-US')) "15 plugins, alphabetical in English"
+  Check ($en.Count -eq 15 -and (Sorted $en 'en-US' 'en')) "15 plugins, by status then alphabetical in English"
 
   # tick one row (space on the focused first row), switch language, check the tick follows the plugin
   $lvH = ListHandle $win
   $first = $en[0]
   [LvText]::Tick($lvH, 0, $true)
   $cbo = All $win | ? { $_.Current.ClassName -like '*COMBOBOX*' } | Select -First 1
-  foreach ($pair in @(@(1, 'es-ES', 'ES'), @(2, 'fr-FR', 'FR'))) {
+  foreach ($pair in @(@(1, 'es-ES', 'ES', 'es'), @(2, 'fr-FR', 'FR', 'fr'))) {
     [W]::SendMessage([IntPtr]$cbo.Current.NativeWindowHandle, 0x014E, [IntPtr]$pair[0], [IntPtr]::Zero) | Out-Null   # CB_SETCURSEL
     $ctrlId = 0 # CBN_SELCHANGE to the parent
     $parent = [Windows.Automation.TreeWalker]::RawViewWalker.GetParent($cbo)
@@ -78,7 +101,7 @@ try {
     Start-Sleep -Milliseconds 500
     $names = Names $win
     "     $($pair[2]): $($names -join ' | ')"
-    Check ($names.Count -eq 15 -and (Sorted $names $pair[1])) "alphabetical in $($pair[2])"
+    Check ($names.Count -eq 15 -and (Sorted $names $pair[1] $pair[3])) "by status then alphabetical in $($pair[2])"
   }
   $now = Names $win
   $ticked = @(0..($now.Count - 1) | ? { [LvText]::Ticked($lvH, $_) } | % { $now[$_] })

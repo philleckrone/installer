@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Instalar las herramientas de Paratext de Phil - Registro de cambios
- Generado el 8 de diciembre de 2026
+ Generado el 9 de diciembre de 2026
 ==============================================================================
 
 Lo que cambió en Install_Phils_tools.exe y en cada complemento que instala, de
@@ -9,6 +9,10 @@ registrados.
 
 INSTALADOR (Install_Phils_tools.exe)
 ------------------------------------
+3.27  (9 de diciembre de 2026)
+  * Los complementos que requieren atención aparecen primero en la lista: los
+    que tienen una actualización, luego los no instalados y después los
+    instalados, cada grupo en orden alfabético.
 3.26  (8 de diciembre de 2026)
   * Incluye Edición de notas en lote 1.10 (las notas de la Lista de palabras y
     de Términos bíblicos se muestran aparte, con su palabra o término).

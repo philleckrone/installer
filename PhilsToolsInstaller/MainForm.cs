@@ -340,8 +340,22 @@ namespace PhilsTools
             FitButtons();
         }
 
-        /// <summary>Puts the plugins in alphabetical order of their names in the window's language,
-        /// keeping the ticks and the selected row.</summary>
+        /// <summary>Where a row's status puts it (3.27, the user's request: rows that need attention
+        /// first): Update available, then Not installed, then Installed, then anything else.</summary>
+        static int StatusRank(ListViewItem it)
+        {
+            if (!(it.SubItems.Count > 2 && it.SubItems[2].Tag is ToolStatus)) return 3;
+            switch ((ToolStatus)it.SubItems[2].Tag)
+            {
+                case ToolStatus.UpdateAvailable: return 0;
+                case ToolStatus.NotInstalled: return 1;
+                case ToolStatus.Installed: return 2;
+                default: return 3;
+            }
+        }
+
+        /// <summary>Puts the plugins in order of status (<see cref="StatusRank"/>), then alphabetical
+        /// order of their names in the window's language, keeping the ticks and the selected row.</summary>
         void SortPlugins()
         {
             CultureInfo culture = new CultureInfo(Strings.Lang == 1 ? "es-ES" : Strings.Lang == 2 ? "fr-FR" : "en-US");
@@ -354,7 +368,11 @@ namespace PhilsTools
                 if (it.Checked) ticked.Add(it);
             }
             ListViewItem selected = lvPlugins.SelectedItems.Count > 0 ? lvPlugins.SelectedItems[0] : null;
-            items.Sort(delegate(ListViewItem a, ListViewItem b) { return cmp.Compare(a.Text, b.Text); });
+            items.Sort(delegate(ListViewItem a, ListViewItem b)
+            {
+                int r = StatusRank(a).CompareTo(StatusRank(b));
+                return r != 0 ? r : cmp.Compare(a.Text, b.Text);
+            });
             lvPlugins.BeginUpdate();
             lvPlugins.Items.Clear();
             lvPlugins.Items.AddRange(items.ToArray());
@@ -494,6 +512,7 @@ namespace PhilsTools
                 it.SubItems[2].Tag = st;
                 it.SubItems[2].ForeColor = StatusColor(st);
             }
+            SortPlugins();
             RefreshOldCopies();
         }
 

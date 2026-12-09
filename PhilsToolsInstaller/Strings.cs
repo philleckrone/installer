@@ -7,7 +7,7 @@ namespace PhilsTools
     public static class Strings
     {
 #if !STYLEGUIDE
-        public const string ToolVersion = "3.26";
+        public const string ToolVersion = "3.27";
 #else
         // Install_Style_Guides.exe (built with /p:Product=StyleGuide): its own version.
         public const string StyleGuideToolVersion = "1.0";

@@ -9,10 +9,10 @@ https://short.do/HgUb7T
 0:44 Where do I save it?
 0:51 Windows says it protected my PC. What do I do?
 1:13 What does the installer show?
-1:33 How do I know what is installed or needs an update?
-1:46 Where is the user guide of a tool?
-2:03 How do I install a plugin?
-2:26 Where do I find the tools in Paratext?
+1:37 How do I know what is installed or needs an update?
+1:57 Where is the user guide of a tool?
+2:13 How do I install a plugin?
+2:36 Where do I find the tools in Paratext?
 
 Created with Claude AI.
 Narration: AI-generated voice (Microsoft Azure AI Speech, voice "Jenny").

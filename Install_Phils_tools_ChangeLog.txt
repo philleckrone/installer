@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 8, 2026
+ Generated December 9, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,10 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.27  (December 9, 2026)
+  * The plugins that need attention come first in the list: those with an
+    update, then those not installed, then the installed ones, each group in
+    alphabetical order.
 3.26  (December 8, 2026)
   * Carries Bulk Note Editing 1.10 (Wordlist and Biblical Terms notes listed
     apart, with their word or term).

@@ -84,6 +84,67 @@ function Cues($raw) {
     if ($marks.Count -and $marks[0].Pos -gt 0) { $marks = @([pscustomobject]@{ Pos = 0; Show = @() }) + $marks }
     , $marks
 }
+# Subtitles of at most two lines (the user's rule, 2026-11-30; copied from the Publication
+# Readiness demo, 2026-12-09): the clean text cut into pages, at sentence ends when possible, else
+# at commas, else between words, each page measured with the subtitle font in the subtitle width.
+# Returns @{ Pos (in the clean text); Text }.
+$script:measure = $null
+function LinesOf($text) {
+    if (-not $script:measure) {
+        $script:measureBmp = New-Object Drawing.Bitmap 10, 10
+        $script:measure = [Drawing.Graphics]::FromImage($script:measureBmp)
+        $script:measure.TextRenderingHint = 'AntiAliasGridFit'
+        $script:subFont = New-Object Drawing.Font 'Segoe UI', 27
+        $script:subLine = $script:measure.MeasureString('Xg', $script:subFont).Height
+    }
+    $sz = $script:measure.MeasureString($text, $script:subFont, [int](1920 - 140))
+    [int][Math]::Ceiling($sz.Height / $script:subLine - 0.2)
+}
+function Pages($clean, [int]$maxLines = 2) {
+    $pages = @()
+    if (-not $clean) { return , $pages }
+    # Pieces: sentences; a sentence too long for one page is cut at commas, then between words.
+    $pieces = @()
+    foreach ($m in [regex]::Matches($clean, '[^.!?]+(?:[.!?]+[\x22\x27\u201D\u2019)]*|$)\s*')) {
+        if (-not $m.Value.Trim()) { continue }
+        if ((LinesOf $m.Value.Trim()) -le $maxLines) { $pieces += [pscustomobject]@{ Pos = $m.Index; Text = $m.Value }; continue }
+        $parts = [regex]::Matches($m.Value, '[^,;]+(?:[,;]\s*|$)')
+        foreach ($p in $parts) {
+            if (-not $p.Value) { continue }
+            if ((LinesOf $p.Value.Trim()) -le $maxLines) { $pieces += [pscustomobject]@{ Pos = $m.Index + $p.Index; Text = $p.Value }; continue }
+            foreach ($wm in [regex]::Matches($p.Value, '\S+\s*')) { $pieces += [pscustomobject]@{ Pos = $m.Index + $p.Index + $wm.Index; Text = $wm.Value } }
+        }
+    }
+    # Pieces joined greedily while the page still fits.
+    $cur = ''; $curPos = 0
+    foreach ($pc in $pieces) {
+        $try = $cur + $pc.Text
+        if ($cur -and (LinesOf $try.Trim()) -gt $maxLines) {
+            $pages += [pscustomobject]@{ Pos = $curPos; Text = $cur.Trim() }
+            $cur = $pc.Text; $curPos = $pc.Pos
+        }
+        else { if (-not $cur) { $curPos = $pc.Pos }; $cur = $try }
+    }
+    if ($cur.Trim()) { $pages += [pscustomobject]@{ Pos = $curPos; Text = $cur.Trim() } }
+    , $pages
+}
+# The parts of a step for its frames: each cue and each caption page starts a part. Show = the boxes
+# shown ($null = all of them, for a text without cues); Caption = the page shown.
+function Parts($raw) {
+    $clean = Clean $raw
+    $cues = Cues $raw
+    $pages = Pages $clean
+    $at = @(@($cues | ForEach-Object { $_.Pos }) + @($pages | ForEach-Object { $_.Pos }) + 0 | Sort-Object -Unique)
+    $parts = @()
+    foreach ($pos in $at) {
+        $show = $null
+        if ($cues.Count) { $show = @(); foreach ($c in $cues) { if ($c.Pos -le $pos) { $show = $c.Show } } }
+        $cap = ''
+        foreach ($pg in $pages) { if ($pg.Pos -le $pos) { $cap = $pg.Text } }
+        $parts += [pscustomobject]@{ Pos = $pos; Show = $show; Caption = $cap }
+    }
+    , $parts
+}
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms, System.Speech
 Add-Type @'
@@ -289,8 +350,9 @@ if (Test-Path $Work) { Remove-Item -Recurse -Force $Work }
 New-Item -ItemType Directory -Force $shots, $frames | Out-Null
 
 # What the command line says about the demo plugin: its status (to put back afterwards) and its
-# name in this language. The window sorts the list by name, so the row is found by that name.
+# name in this language. The window sorts the list (status, then name), so the row is found by that name.
 function PluginStatus([string]$Key = $Plugin) {
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8   # names with accents (Edici\u00f3n...)
     $line = @(& $Exe --cli status --lang $Lang | ForEach-Object { "$_" } | Where-Object { $_ -like "P`t$Key`t*" })
     if ($line.Count -eq 0) { throw "no plugin $Key in the installer" }
     $f = $line[0] -split "`t"
@@ -431,7 +493,7 @@ function WaitForLog {
 }
 
 # ------------------------------------------------------------ the demo
-# The window as it opens: the language box, the Paratext line, the plugins (sorted by name).
+# The window as it opens: the language box, the Paratext line, the plugins (3.27: by status, then by name).
 $langBox = @(Controls | Where-Object { $_.Class -like '*COMBOBOX*' } | Sort-Object { $_.Rect[1] })[0]
 $found = Ctl '*STATIC*' $foundText
 $heading = Ctl '*STATIC*' (T 'Paratext plugins' 'Complementos de Paratext' "Modules compl$([char]0xE9)mentaires de Paratext")
@@ -442,8 +504,10 @@ if ($pluginRow -lt 0) { throw "no row named '$pluginName' in the window" }
 # Boxes: 0 the language, 1 the green note, 2 the Paratext line, 3 the plugins.
 Step 'w1_window' @(@(, $langBox.Rect), @(, $note.Rect), @(, $found.Rect), @($heading.Rect, $lv.Rect)) -1
 
-# The Status column.
-Step 'w2_status' @(, (Column $lv 2)) -1
+# The Status column (box 0), then "Select updates" + "Select new" (3.11; box 1).
+$selUpdates = Ctl '*BUTTON*' (T 'Select updates' 'Marcar actualizaciones' "Cocher les mises $([char]0xE0) jour")
+$selNew = Ctl '*BUTTON*' (T 'Select new' 'Marcar nuevos' 'Cocher les nouveaux')
+Step 'w2_status' @((Column $lv 2), @($selUpdates.Rect, $selNew.Rect)) -1
 
 # The user guide (1.5/1.6): the plugin's row selected (not ticked), the button, then the guide
 # in the installer's own viewer, in the window's language.
@@ -732,12 +796,12 @@ function StepFrame($st, $num, $total, $file, $view = $null, $part = $null) {
     }
     $i = 0; $pointAtShown = -not $part
     foreach ($b in $st.Boxes) {
-        $shown = (-not $part) -or ($part.Show -contains $i)
+        $shown = (-not $part) -or ($null -eq $part.Show) -or ($part.Show -contains $i)
         if ($shown) {
             $bx = $ox + $b[0] * $sc - 6; $by = $oy + $b[1] * $sc - 6; $bwid = $b[2] * $sc + 12; $bhei = $b[3] * $sc + 12
             $g.DrawRectangle($pen, [float]$bx, [float]$by, [float]$bwid, [float]$bhei)
             # With cues, the pointer (if the step has one) is on the first box named.
-            $pointHere = if ($part) { $st.Pointer -ge 0 -and $part.Show[0] -eq $i } else { $i -eq $st.Pointer }
+            $pointHere = if ($part -and $null -ne $part.Show) { $st.Pointer -ge 0 -and $part.Show[0] -eq $i } else { $i -eq $st.Pointer }
             if ($pointHere) { Pointer $g ($bx + $bwid * 0.6) ($by + $bhei * 0.6) }
             if ($st.PointAt) {
                 $pa = $st.PointAt; $cx = $pa[0] + $pa[2] / 2; $cy = $pa[1] + $pa[3] / 2
@@ -757,7 +821,9 @@ function StepFrame($st, $num, $total, $file, $view = $null, $part = $null) {
     # subtitles
     $g.FillRectangle((New-Object Drawing.SolidBrush $band), 0, ($H - $bottomBand), $W, $bottomBand)
     $fs = New-Object Drawing.Font 'Segoe UI', 27
-    Centered $g (Clean $t.text) $fs ([Drawing.Brushes]::White) (New-Object Drawing.RectangleF 70, ($H - $bottomBand + 8), ($W - 140), ($bottomBand - 16))
+    # The caption page of this part (at most two lines), or the whole text when it fits.
+    $caption = if ($part -and $null -ne $part.Caption) { $part.Caption } else { Clean $t.text }
+    Centered $g $caption $fs ([Drawing.Brushes]::White) (New-Object Drawing.RectangleF 70, ($H - $bottomBand + 8), ($W - 140), ($bottomBand - 16))
     $g.Dispose(); $fr.F.Save($file, [Drawing.Imaging.ImageFormat]::Png); $fr.F.Dispose()
 }
 
@@ -779,9 +845,9 @@ foreach ($id in $order) {
     else {
         $st = $script:steps | Where-Object { $_.Id -eq $id }
         $num = [array]::IndexOf($stepIds, $id) + 1
-        StepFrame $st $num $stepIds.Count $file
-        $cues = Cues (Text $id).text
-        if ($cues.Count) {
+        $cues = Parts (Text $id).text
+        StepFrame $st $num $stepIds.Count $file $null $cues[0]
+        if ($cues.Count -gt 1) {
             $pf = @()
             for ($k = 0; $k -lt $cues.Count; $k++) {
                 $cfile = Join-Path $frames ('{0:D2}_{1}_c{2}.png' -f $n, $id, $k)
@@ -789,7 +855,7 @@ foreach ($id in $order) {
                 $pf += $cfile
             }
             $partFrames[$n] = $pf
-            "cues $id : $(($cues | ForEach-Object { '{' + ($_.Show -join ',') + '}' }) -join ' ')"
+            "parts $id : $(($cues | ForEach-Object { '{' + ($_.Show -join ',') + '}' }) -join ' ')"
         }
         elseif ($Zoom) {
             $img = [Drawing.Image]::FromFile($st.Shot); $iw0 = $img.Width; $ih0 = $img.Height; $img.Dispose()
@@ -901,9 +967,9 @@ for ($n = 0; $n -lt $count; $n++) {
     $dur = [Math]::Round([Math]::Max($lead + $secs + $tail + $out, 4.5), 2)
     $durs += $dur; $leads += $lead
     if ($partFrames.ContainsKey($n)) {
-        # When each part starts: where its cue is spoken (the speech of the text before the cue,
-        # spoken on its own), or without a voice, its share of the words.
-        $cues = Cues (Text $id).text
+        # When each part starts: where its cue or caption page is spoken (the speech of the text
+        # before it, spoken on its own), or without a voice, its share of the words.
+        $cues = Parts (Text $id).text
         $starts = @()
         for ($k = 0; $k -lt $cues.Count; $k++) {
             $pos = $cues[$k].Pos
