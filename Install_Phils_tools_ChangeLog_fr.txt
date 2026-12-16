@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 9 décembre 2026
+ Généré le 11 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,38 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.33  (11 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.20 et Préparation à
+    la publication 1.23 / plusieurs projets 1.18 : Rapport des titres liste
+    tous les livres choisis, y compris les pages liminaires et annexes comme
+    GLO ou TDX (avant, seulement GEN-AP) ; un livre sans \mt indique « Pas de
+    titre ».
+3.32  (11 décembre 2026)
+  * Contient Espaces des marqueurs 1.5, Vérifications personnalisées (cms) de
+    Phil 1.19 et Préparation à la publication 1.22 / plusieurs projets 1.17 :
+    Espaces des marqueurs : une espace manquante après un marqueur fermant
+    n'est plus signalée quand le texte du marqueur suivant commence par une
+    ponctuation, par exemple \+add romanos\+add*\ft , compuesto.
+3.31  (10 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.18 et Préparation à
+    la publication 1.21 / plusieurs projets 1.16 : les livres après
+    l'Apocalypse (comme GLO) sont nommés par leur code dans les rapports, et
+    non Livre 109.
+3.30  (10 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.17 et Préparation à
+    la publication 1.20 / plusieurs projets 1.15 : l'Examen des guillemets
+    accepte un guillemet ouvrant suivi d'un nombre.
+3.29  (10 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.16 et Préparation à
+    la publication 1.19 / plusieurs projets 1.14 : l'Examen des guillemets
+    suit les règles de guillemets du projet pour une citation ouverte par un
+    tiret, à travers les titres et les chapitres.
+3.28  (10 décembre 2026)
+  * Contient Vérifications personnalisées (cms) de Phil 1.15, Rapport des
+    paramètres du projet 2.7 et Préparation à la publication 1.18 / plusieurs
+    projets 1.13 : les rapports sont maintenant enregistrés dans le dossier
+    shared\Reports du projet, pour que le reste de l'équipe les voie après
+    Envoyer/Recevoir.
 3.27  (9 décembre 2026)
   * Les modules qui demandent votre attention viennent en tête de liste : ceux
     qui ont une mise à jour, puis ceux qui ne sont pas installés, puis les
@@ -245,8 +277,12 @@ Envoyer des notes à un projet  [1.3]
     * Première version : envoie des notes d'un projet de notes du consultant
       au projet, un chapitre à la fois, et les marque comme envoyées.
 
-Espaces autour des marqueurs  [1.4]
+Espaces autour des marqueurs  [1.5]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.5  (11 décembre 2026)
+    * Marqueur fermant : une espace manquante après un marqueur fermant n'est
+      plus signalée quand le texte du marqueur suivant commence par une
+      ponctuation, par exemple \+add romanos\+add*\ft , compuesto.
   1.4  (3 décembre 2026)
     * Préparation à la publication 1.14 peut ouvrir cette fenêtre pour le
       projet par un double-clic sur l'un de ses résultats.
@@ -360,8 +396,41 @@ Modification de notes en lot (expérimental)  [1.10]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
-Préparation à la publication  [1.17]
+Préparation à la publication  [1.23]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.23  (11 décembre 2026)
+    * Étape des outils de Phil : Rapport des titres examine maintenant tous
+      les livres choisis, donc un livre liminaire ou annexe sans \mt (GLO,
+      TDX, XXA...) compte comme livre sans titre.
+  1.22  (11 décembre 2026)
+    * Étape des espaces des marqueurs : une espace manquante après un marqueur
+      fermant n'est plus signalée quand le texte du marqueur suivant commence
+      par une ponctuation, par exemple \+add romanos\+add*\ft , compuesto.
+  1.21  (10 décembre 2026)
+    * Étape des outils de Phil : les endroits dans les livres après
+      l'Apocalypse sont nommés par leur code (GLO 1:-), et non Book 109.
+  1.20  (10 décembre 2026)
+    * Étape des outils de Phil, Examen des guillemets : un guillemet ouvrant
+      suivi d'un nombre (“100 barils”) ouvre maintenant une citation. Avant,
+      il était ignoré : son guillemet fermant fermait la citation qui
+      l'entourait, et les guillemets de continuation suivants étaient signalés
+      comme sans citation ouverte (PDT15 LC 16).
+  1.19  (10 décembre 2026)
+    * Étape des outils de Phil : L'Examen des guillemets suit les règles de
+      guillemets du projet pour un tiret qui ouvre une citation (p. ex. règles
+      «|— ») : cette citation se termine à la fin de son paragraphe sauf si le
+      paragraphe suivant commence par le guillemet de continuation, et les
+      citations à l'intérieur sont de niveau 2. Une citation continue après un
+      titre de section et dans le chapitre suivant, où son guillemet de
+      continuation est attendu. Les guillemets droits dans les attributs de
+      mots (\w mot|strong="..."\w*) ne sont plus pris pour des guillemets.
+  1.18  (10 décembre 2026)
+    * Le rapport est enregistré sous shared\Reports\ReadinessReport.html dans
+      le dossier du projet (il était dans local\PublicationReadiness,
+      qu'Envoyer/Recevoir ne partage pas), pour que le reste de l'équipe le
+      voie. L'ancienne copie est supprimée.
+    * L'historique ne garde que le dernier examen : chaque examen est comparé
+      au précédent.
   1.17  (8 décembre 2026)
     * Étape des outils de Phil, Examen des guillemets : quand les règles de
       guillemets donnent deux marques pour un niveau (p. ex. “|‘), ses
@@ -496,8 +565,28 @@ Préparation à la publication  [1.17]
       illustrations, et notes, avec « aller à », comparaison avec l'examen
       précédent et export HTML.
 
-Préparation à la publication (plusieurs projets)  [1.12]
+Préparation à la publication (plusieurs projets)  [1.18]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.18  (11 décembre 2026)
+    * Mêmes vérifications que Préparation à la publication 1.23 (Rapport des
+      titres examine tous les livres choisis).
+  1.17  (11 décembre 2026)
+    * Mêmes vérifications que Préparation à la publication 1.22 (espaces des
+      marqueurs).
+  1.16  (10 décembre 2026)
+    * Mêmes vérifications que Préparation à la publication 1.21 (livres après
+      l'Apocalypse nommés par leur code).
+  1.15  (10 décembre 2026)
+    * Construit avec Préparation à la publication 1.20 (Examen des
+      guillemets : un guillemet ouvrant suivi d'un nombre ouvre maintenant une
+      citation).
+  1.14  (10 décembre 2026)
+    * Construit avec Préparation à la publication 1.19 (l'Examen des
+      guillemets suit les règles du projet pour une citation ouverte par un
+      tiret).
+  1.13  (10 décembre 2026)
+    * Construit avec Préparation à la publication 1.18 (rien ne change dans
+      cette fenêtre : elle n'écrit rien dans les projets).
   1.12  (8 décembre 2026)
     * Étape des outils de Phil, Examen des guillemets : quand les règles de
       guillemets donnent deux marques pour un niveau (p. ex. “|‘), ses
@@ -563,8 +652,13 @@ Préparation à la publication (plusieurs projets)  [1.12]
       plusieurs projets cochés, écrits dans un classeur Excel (une colonne par
       projet, une ligne par étape, les détails groupés sous chaque étape).
 
-Rapport des paramètres du projet  [2.6]
+Rapport des paramètres du projet  [2.7]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  2.7  (10 décembre 2026)
+    * Le rapport est enregistré sous shared\Reports\SettingsReport.html dans
+      le dossier du projet (il était dans local\ProjectSettings,
+      qu'Envoyer/Recevoir ne partage pas), pour que le reste de l'équipe le
+      voie. L'ancienne copie est supprimée.
   2.6  (3 décembre 2026)
     * Préparation à la publication 1.14 peut ouvrir ce rapport pour le projet
       par un double-clic sur l'un de ses résultats.
@@ -634,8 +728,44 @@ Titres des livres numérotés  [1.2]
       dont les titres suivent un autre style, et change les lignes que vous
       cochez.
 
-Vérifications personnalisées (cms) de Phil  [1.14]
+Vérifications personnalisées (cms) de Phil  [1.20]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.20  (11 décembre 2026)
+    * Rapport des titres liste tous les livres choisis, y compris les pages
+      liminaires et annexes comme GLO ou TDX (avant, seulement GEN-AP) ; un
+      livre sans \mt indique « Pas de titre ».
+  1.19  (11 décembre 2026)
+    * Espaces des marqueurs : une espace manquante après un marqueur fermant
+      n'est plus signalée quand le texte du marqueur suivant commence par une
+      ponctuation, par exemple \+add romanos\+add*\ft , compuesto.
+  1.18  (10 décembre 2026)
+    * Les livres après l'Apocalypse (GLO, FRT, BAK, XXA-XXG, les
+      deutérocanoniques...) sont nommés par leur code dans les rapports et les
+      résultats, par exemple GLO 1:-, et non Livre 109 1:- (Espaces des
+      marqueurs, Notes de bas de page, Titres de section, Titres, Légendes des
+      figures, Examen des guillemets, Styles imbriqués, Comparateur de
+      guillemets).
+  1.17  (10 décembre 2026)
+    * Examen des guillemets : un guillemet ouvrant suivi d'un nombre (“100
+      barils”) ouvre maintenant une citation. Avant, il était ignoré : son
+      guillemet fermant fermait la citation qui l'entourait, et les guillemets
+      de continuation suivants étaient signalés comme sans citation ouverte
+      (PDT15 LC 16).
+  1.16  (10 décembre 2026)
+    * L'Examen des guillemets suit les règles de guillemets du projet pour un
+      tiret qui ouvre une citation (p. ex. règles «|— ») : cette citation se
+      termine à la fin de son paragraphe sauf si le paragraphe suivant
+      commence par le guillemet de continuation, et les citations à
+      l'intérieur sont de niveau 2. Une citation continue après un titre de
+      section et dans le chapitre suivant, où son guillemet de continuation
+      est attendu. Les guillemets droits dans les attributs de mots (\w
+      mot|strong="..."\w*) ne sont plus pris pour des guillemets.
+  1.15  (10 décembre 2026)
+    * Les rapports HTML des vérifications sont enregistrés dans le dossier
+      shared\Reports du projet au lieu du dossier du projet, pour que le reste
+      de l'équipe les voie après Envoyer/Recevoir. L'ancienne copie restée
+      dans le dossier du projet est supprimée. Rapport des légendes
+      d'illustrations passe en 1.3, Comparer et copier des figures en 1.4.
   1.14  (8 décembre 2026)
     * Rapport des titres de section, Rapport des titres, Rapport des légendes
       d'illustrations (maintenant 1.2), Rapport des styles imbriqués, Notes de

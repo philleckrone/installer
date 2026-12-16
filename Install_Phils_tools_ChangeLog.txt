@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 9, 2026
+ Generated December 11, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,33 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.33  (December 11, 2026)
+  * Carries Phils Custom (cms) Checks 1.20 and Publication Readiness 1.23 /
+    several projects 1.18: Report of Titles lists every book chosen, including
+    front and back matter such as GLO or TDX (before, only GEN-REV); a book
+    with no \mt says "No title".
+3.32  (December 11, 2026)
+  * Carries Marker Spaces 1.5, Phils Custom (cms) Checks 1.19 and Publication
+    Readiness 1.22 / several projects 1.17: Marker Space no longer reports a
+    missing space after a closing marker when the next marker's text starts
+    with punctuation, for example \+add romanos\+add*\ft , compuesto.
+3.31  (December 10, 2026)
+  * Carries Phils Custom (cms) Checks 1.18 and Publication Readiness 1.21 /
+    several projects 1.16: books after Revelation (such as GLO) are named by
+    their code in the reports, not as Book 109.
+3.30  (December 10, 2026)
+  * Carries Phils Custom (cms) Checks 1.17 and Publication Readiness 1.20 /
+    several projects 1.15: Quotation Examiner accepts an opening quotation
+    mark followed by a number.
+3.29  (December 10, 2026)
+  * Carries Phils Custom (cms) Checks 1.16 and Publication Readiness 1.19 /
+    several projects 1.14: Quotation Examiner follows the project's quotation
+    rules for a quotation opened with a dash, across headings and chapters.
+3.28  (December 10, 2026)
+  * Carries Phils Custom (cms) Checks 1.15, Project Settings Report 2.7 and
+    Publication Readiness 1.18 / several projects 1.13: reports are now saved
+    in the project's shared\Reports folder, so the rest of the team sees them
+    after Send/Receive.
 3.27  (December 9, 2026)
   * The plugins that need attention come first in the list: those with an
     update, then those not installed, then the installed ones, each group in
@@ -257,8 +284,12 @@ Custom Versification Editor  [1.1]
     * First version: Tools > Custom Versification Editor... edits the
       project's custom.vrs.
 
-Marker Spaces  [1.4]
+Marker Spaces  [1.5]
 ~~~~~~~~~~~~~~~~~~~~
+  1.5  (December 11, 2026)
+    * No longer reports a missing space after a closing marker when the next
+      marker's text starts with punctuation, for example \+add
+      romanos\+add*\ft , compuesto.
   1.4  (December 3, 2026)
     * Publication Readiness 1.14 can open this window for the project with a
       double-click on one of its findings.
@@ -322,8 +353,40 @@ Parallel Passages Editor  [1.3]
     * First version: Tools > Parallel Passages Editor... hides books or
       chapters in Paratext's parallel passages list, with a per-project list.
 
-Phils Custom (cms) Checks  [1.14]
+Phils Custom (cms) Checks  [1.20]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.20  (December 11, 2026)
+    * Report of Titles lists every book chosen, including front and back
+      matter such as GLO or TDX (before, only GEN-REV); a book with no \mt
+      says "No title".
+  1.19  (December 11, 2026)
+    * Marker Space no longer reports a missing space after a closing marker
+      when the next marker's text starts with punctuation, for example \+add
+      romanos\+add*\ft , compuesto.
+  1.18  (December 10, 2026)
+    * Books after Revelation (GLO, FRT, BAK, XXA-XXG, the deuterocanon...) are
+      named by their code in the reports and results, for example GLO 1:-, not
+      Book 109 1:- (Marker Space, Find Footnotes, Report of Section Heads,
+      Report of Titles, Figure Captions, Quotation Examiner, Report of Nested
+      Styles, Quotation Matcher).
+  1.17  (December 10, 2026)
+    * Quotation Examiner: an opening quotation mark followed by a number (“100
+      barrels”) now opens a quotation. Before, it was skipped, so its closing
+      mark closed the quotation around it and the continuers after that were
+      reported as having nothing open (PDT15 LUK 16).
+  1.16  (December 10, 2026)
+    * Quotation Examiner follows the project's quotation rules for a dash that
+      opens a quotation (e.g. rules «|— »): such a quotation ends at the end
+      of its paragraph unless the next paragraph starts with the continuer,
+      and the quotations inside it are level 2. A quotation goes on across a
+      section heading and into the next chapter, where its continuer is
+      expected. Straight quotes inside word attributes (\w
+      word|strong="..."\w*) are no longer taken as quotation marks.
+  1.15  (December 10, 2026)
+    * The HTML reports of the checks are saved in the project's shared\Reports
+      folder instead of the project folder, so the rest of the team sees them
+      after Send/Receive. An old copy left in the project folder is deleted.
+      Report of Figure captions is now 1.3, Compare and Copy Figures 1.4.
   1.14  (December 8, 2026)
     * Report of Section heads, Report of Titles, Report of Figure captions
       (now 1.2), Report of Nested Styles, Footnotes and Biblical Terms
@@ -389,8 +452,12 @@ Phils Custom (cms) Checks  [1.14]
     * First version: lists the custom checks it carries and runs them through
       Paratext's own check window, without copying them into the cms folder.
 
-Project Settings Report  [2.6]
+Project Settings Report  [2.7]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  2.7  (December 10, 2026)
+    * The report is saved as shared\Reports\SettingsReport.html in the project
+      folder (it was in local\ProjectSettings, which Send/Receive does not
+      share), so the rest of the team sees it. The old copy is deleted.
   2.6  (December 3, 2026)
     * Publication Readiness 1.14 can open this report for the project with a
       double-click on one of its findings.
@@ -424,8 +491,40 @@ Project Settings Report  [2.6]
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
 
-Publication Readiness  [1.17]
+Publication Readiness  [1.23]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.23  (December 11, 2026)
+    * Phil's tools step: Report of Titles now looks at every chosen book, so a
+      front or back matter book with no \mt (GLO, TDX, XXA...) counts as a
+      book without a title.
+  1.22  (December 11, 2026)
+    * Marker spaces step no longer reports a missing space after a closing
+      marker when the next marker's text starts with punctuation, for example
+      \+add romanos\+add*\ft , compuesto.
+  1.21  (December 10, 2026)
+    * Phil's tools step: places in books after Revelation are named by their
+      code (GLO 1:-), not Book 109.
+  1.20  (December 10, 2026)
+    * Phil's tools step, Quotation Examiner: an opening quotation mark
+      followed by a number (“100 barrels”) now opens a quotation. Before, it
+      was skipped, so its closing mark closed the quotation around it and the
+      continuers after that were reported as having nothing open (PDT15 LUK
+      16).
+  1.19  (December 10, 2026)
+    * Phil's tools step: Quotation Examiner follows the project's quotation
+      rules for a dash that opens a quotation (e.g. rules «|— »): such a
+      quotation ends at the end of its paragraph unless the next paragraph
+      starts with the continuer, and the quotations inside it are level 2. A
+      quotation goes on across a section heading and into the next chapter,
+      where its continuer is expected. Straight quotes inside word attributes
+      (\w word|strong="..."\w*) are no longer taken as quotation marks.
+  1.18  (December 10, 2026)
+    * The report is saved as shared\Reports\ReadinessReport.html in the
+      project folder (it was in local\PublicationReadiness, which Send/Receive
+      does not share), so the rest of the team sees it. The old copy is
+      deleted.
+    * Only the last scan is kept in the history: each scan is compared with
+      the one before it.
   1.17  (December 8, 2026)
     * Phil's tools step, Quotation Examiner: when the quotation rules give two
       marks for a level (e.g. “|‘), its continuers are now recognised. A
@@ -544,8 +643,25 @@ Publication Readiness  [1.17]
       figures, and notes, with go-to, comparison with the last run and HTML
       export.
 
-Publication Readiness (several projects)  [1.12]
+Publication Readiness (several projects)  [1.18]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.18  (December 11, 2026)
+    * Same checks as Publication Readiness 1.23 (Report of Titles looks at
+      every chosen book).
+  1.17  (December 11, 2026)
+    * Same checks as Publication Readiness 1.22 (marker spaces).
+  1.16  (December 10, 2026)
+    * Same checks as Publication Readiness 1.21 (books after Revelation named
+      by their code).
+  1.15  (December 10, 2026)
+    * Built with Publication Readiness 1.20 (Quotation Examiner: an opening
+      quotation mark followed by a number now opens a quotation).
+  1.14  (December 10, 2026)
+    * Built with Publication Readiness 1.19 (Quotation Examiner follows the
+      project's rules for a quotation opened with a dash).
+  1.13  (December 10, 2026)
+    * Built with Publication Readiness 1.18 (no change in this window: it
+      writes nothing into the projects).
   1.12  (December 8, 2026)
     * Phil's tools step, Quotation Examiner: when the quotation rules give two
       marks for a level (e.g. “|‘), its continuers are now recognised. A

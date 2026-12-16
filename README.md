@@ -29,7 +29,7 @@ The descriptions of the plugins are in Paratext_Plugins.rtf, in the same folder 
 - Language: English, Spanish or French. The list and all the texts change at once.
 - The green note reminds you that the CMS checks are now installed as the plugin Phils Custom (cms) Checks.
 - "Paratext 9 found:" shows the Paratext 9 programs the installer found. The plugins are installed into all of them.
-- The list shows every plugin in alphabetical order, with its version and its status: "Not installed", "Installed" or "Update available". Click anywhere on a row to tick it or untick it.
+- The list shows every plugin with its version and its status: "Not installed", "Installed" or "Update available". The plugins that need attention come first: those with an update, then those not installed, then the installed ones, each group in alphabetical order. Click anywhere on a row to tick it or untick it.
 - The box below the list describes the selected plugin and says where it is in the Tools menu.
 - The messages at the bottom show each step of an install or removal.
 
@@ -65,7 +65,7 @@ Earlier versions of the installer copied the CMS checks into the cms folder of t
 
 ## Permission from Windows
 
-With Paratext 9 as it is usually installed, no permission is needed. Windows asks for administrator permission only for folders that only administrators can change (for example Paratext 9 Beta) and for the Parallel Passages Editor program, which goes into the Program Files folder. The prompt names Install_Phils_tools.exe: click Yes.
+With Paratext 9 as it is usually installed, no permission is needed. Windows asks for administrator permission only for folders that only administrators can change (for example Paratext 9 Beta) and for the Parallel Passages Editor program, which goes into the Program Files folder. It asks only once for all the ticked plugins. The prompt names Install_Phils_tools.exe: click Yes.
 
 ## If something goes wrong
 
