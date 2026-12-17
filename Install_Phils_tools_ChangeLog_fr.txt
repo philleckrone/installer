@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Installer les outils Paratext de Phil - Journal des modifications
- Généré le 11 décembre 2026
+ Généré le 17 décembre 2026
 ==============================================================================
 
 Ce qui a changé dans Install_Phils_tools.exe et dans chaque module qu'il
@@ -9,6 +9,24 @@ notées sont omises.
 
 PROGRAMME D'INSTALLATION (Install_Phils_tools.exe)
 --------------------------------------------------
+3.36  (17 décembre 2026)
+  * Contient Préparation à la publication 1.26 / plusieurs projets 1.20 : un
+    résultat d'une vérification de base plus ancien qu'un changement des
+    paramètres propres à cette vérification (par exemple l'inventaire des
+    styles sans majuscule pour Majuscules) compte comme dépassé. Si
+    l’historique d’Envoyer/Recevoir ne permet pas de savoir si le changement
+    est venu avant ou après la vérification, le livre garde ses erreurs avec
+    une note pour la refaire.
+3.35  (17 décembre 2026)
+  * Contient Préparation à la publication 1.25 / plusieurs projets 1.19 : un
+    résultat des chapitres et versets plus ancien que custom.vrs compte comme
+    dépassé ; la ligne d'état indique quand une vérification est en cours dans
+    Paratext ; un long état ne fait plus sortir de la vue le côté droit de la
+    fenêtre.
+3.34  (17 décembre 2026)
+  * Contient Préparation à la publication 1.24 : dans Vérifications de base,
+    double-cliquer sur un livre de la liste lance cette vérification sur ce
+    livre dans Paratext.
 3.33  (11 décembre 2026)
   * Contient Vérifications personnalisées (cms) de Phil 1.20 et Préparation à
     la publication 1.23 / plusieurs projets 1.18 : Rapport des titres liste
@@ -396,8 +414,33 @@ Modification de notes en lot (expérimental)  [1.10]
     * Première version : liste les notes d'un projet avec des filtres, et
       résout ou attribue celles que vous cochez.
 
-Préparation à la publication  [1.23]
+Préparation à la publication  [1.26]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.26  (17 décembre 2026)
+    * Vérifications de base : un livre dont la dernière exécution d'une
+      vérification est plus ancienne qu'un changement des paramètres propres à
+      cette vérification est indiqué « son paramètre ... a changé depuis la
+      vérification » (avec son ancien nombre d'erreurs). Le changement est
+      daté par l'historique d'Envoyer/Recevoir du projet, lu avec le Mercurial
+      de Paratext (un changement pas encore envoyé compte à partir de la date
+      de Settings.xml) ; sans cet historique, les paramètres sont comparés
+      avec ceux du dernier examen. Si la vérification a été faite entre les
+      deux Envoyer/Recevoir autour du changement, le livre garde ses erreurs
+      et sa ligne dit que le paramètre a changé à ce moment-là, peut-être
+      après la vérification.
+  1.25  (17 décembre 2026)
+    * Vérifications de base : un livre dont la dernière vérification des
+      chapitres et versets est plus ancienne que custom.vrs est indiqué
+      « custom.vrs modifié depuis la vérification » (avec son ancien nombre
+      d'erreurs), car cette vérification juge les versets selon la
+      versification. Après un double-clic sur un livre, la ligne d'état
+      indique que la vérification est en cours dans Paratext (si elle ne
+      trouve rien, Paratext n'affiche aucune liste). Une longue ligne d'état
+      passe maintenant à la ligne au lieu d'élargir la fenêtre.
+  1.24  (17 décembre 2026)
+    * Vérifications de base : double-cliquer sur un livre de la liste (ou
+      appuyer sur Entrée) lance cette vérification sur ce livre dans Paratext,
+      avec la liste de ses résultats. « Aller à » va toujours au livre.
   1.23  (11 décembre 2026)
     * Étape des outils de Phil : Rapport des titres examine maintenant tous
       les livres choisis, donc un livre liminaire ou annexe sans \mt (GLO,
@@ -565,8 +608,16 @@ Préparation à la publication  [1.23]
       illustrations, et notes, avec « aller à », comparaison avec l'examen
       précédent et export HTML.
 
-Préparation à la publication (plusieurs projets)  [1.18]
+Préparation à la publication (plusieurs projets)  [1.20]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.20  (17 décembre 2026)
+    * Mêmes vérifications que Préparation à la publication 1.26 (un résultat
+      plus ancien qu'un changement des paramètres propres à la vérification
+      compte comme dépassé).
+  1.19  (17 décembre 2026)
+    * Mêmes vérifications que Préparation à la publication 1.25 (un résultat
+      des chapitres et versets plus ancien que custom.vrs compte comme
+      dépassé).
   1.18  (11 décembre 2026)
     * Mêmes vérifications que Préparation à la publication 1.23 (Rapport des
       titres examine tous les livres choisis).

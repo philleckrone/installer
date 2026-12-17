@@ -1,6 +1,6 @@
 ﻿==============================================================================
  Install Phil's Paratext tools - Change log
- Generated December 11, 2026
+ Generated December 17, 2026
 ==============================================================================
 
 What changed in Install_Phils_tools.exe and in each plugin it installs, newest
@@ -8,6 +8,21 @@ first. Versions with no recorded changes are left out.
 
 INSTALLER (Install_Phils_tools.exe)
 -----------------------------------
+3.36  (December 17, 2026)
+  * Carries Publication Readiness 1.26 / several projects 1.20: a basic check
+    result older than a change to that check's own settings (for example the
+    Uncapitalized styles inventory for Capitalization) is counted as out of
+    date. When the Send/Receive history cannot tell whether the change came
+    before or after the check, the book keeps its errors with a note to run
+    the check again.
+3.35  (December 17, 2026)
+  * Carries Publication Readiness 1.25 / several projects 1.19: a
+    Chapter/Verse result older than custom.vrs is counted as out of date; the
+    status line says when a check is running in Paratext; a long status no
+    longer pushes the window's right side out of view.
+3.34  (December 17, 2026)
+  * Carries Publication Readiness 1.24: in Basic checks, double-clicking a
+    book in the list runs that check on that book in Paratext.
 3.33  (December 11, 2026)
   * Carries Phils Custom (cms) Checks 1.20 and Publication Readiness 1.23 /
     several projects 1.18: Report of Titles lists every book chosen, including
@@ -491,8 +506,29 @@ Project Settings Report  [2.7]
     * First version: the project's settings as a web page, grouped by topic,
       with descriptions.
 
-Publication Readiness  [1.23]
+Publication Readiness  [1.26]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.26  (December 17, 2026)
+    * Basic checks: a book whose last run of a check is older than a change to
+      that check's own settings is listed as "its setting ... changed since
+      the check" (with its old error count). The change is dated from the
+      project's Send/Receive history, read with Paratext's own Mercurial (a
+      change not sent yet counts from the date of Settings.xml); without that
+      history, the settings are compared with those of the last scan. When the
+      check ran between the two Send/Receives around the change, the book
+      keeps its errors and its line says the setting changed then, maybe after
+      the check.
+  1.25  (December 17, 2026)
+    * Basic checks: a book whose last Chapter/Verse run is older than
+      custom.vrs is listed as "custom.vrs changed since the check" (with its
+      old error count), because that check judges verses against the
+      versification. After a double-click on a book, the status line says the
+      check is running in Paratext (when it finds nothing, Paratext shows no
+      list). A long status line now wraps instead of widening the window.
+  1.24  (December 17, 2026)
+    * Basic checks: double-clicking a book in the list (or pressing Enter)
+      runs that check on that book in Paratext, with its list of results. "Go
+      to" still goes to the book.
   1.23  (December 11, 2026)
     * Phil's tools step: Report of Titles now looks at every chosen book, so a
       front or back matter book with no \mt (GLO, TDX, XXA...) counts as a
@@ -643,8 +679,14 @@ Publication Readiness  [1.23]
       figures, and notes, with go-to, comparison with the last run and HTML
       export.
 
-Publication Readiness (several projects)  [1.18]
+Publication Readiness (several projects)  [1.20]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1.20  (December 17, 2026)
+    * Same checks as Publication Readiness 1.26 (a basic check result older
+      than a change to its own settings counts as out of date).
+  1.19  (December 17, 2026)
+    * Same checks as Publication Readiness 1.25 (a Chapter/Verse result older
+      than custom.vrs counts as out of date).
   1.18  (December 11, 2026)
     * Same checks as Publication Readiness 1.23 (Report of Titles looks at
       every chosen book).
